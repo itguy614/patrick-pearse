@@ -9,7 +9,8 @@ export const site = {
   mapUrl: 'https://www.google.com/maps/place/274+E+Innis+Ave,+Columbus,+OH+43207',
   email: 'tarahallcolumbus@gmail.com',
   facebook: 'https://www.facebook.com/AOHColumbus/',
-  joinUrl: 'https://join.aoh.com/',
+  joinUrl: '/join',
+  applyUrl: 'https://join.aoh.com/',
   handbookUrl: '/member-handbook.pdf',
 } as const;
 
@@ -20,6 +21,7 @@ export const nav: NavLink[] = [
     label: 'About',
     href: '/officers',
     children: [
+      { label: 'What We Stand For', href: '/what-we-stand-for' },
       { label: 'Officers', href: '/officers' },
       { label: 'Division History', href: '/division-history' },
       { label: 'National History', href: '/national-history' },

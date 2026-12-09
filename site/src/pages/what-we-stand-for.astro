@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+
+// The nine purposes, verbatim from the Preamble to the AOH National Constitution.
+const purposes = [
+  'To promote Friendship, Unity and Christian Charity',
+  'To foster and sustain loyalty to country and community',
+  'To aid and advance by all legitimate means the aspirations and endeavors of the Irish people for complete and absolute independence, promoting peace (with justice) and unity for all Ireland',
+  'To foster the ideals and perpetuate the history and traditions of the Irish people',
+  'To promote Irish culture',
+  'To encourage civic participation',
+  'To encourage an equitable U.S. Immigration law for Ireland, and to cooperate with all groups for a fair American Immigration Policy',
+  'To accept and support, without prejudice, the concept of free expression of religious practices for the people of the world',
+  'To protect and defend all life born and unborn',
+];
+---
+
+<BaseLayout
+  title="What We Stand For"
+  description="The nine purposes of the Ancient Order of Hibernians, set out in the Preamble to the National Constitution, and the principles the Patrick H. Pearse Division is held to."
+>
+  <PageHeader
+    eyebrow="The Preamble"
+    title="What We Stand For"
+    lede="Every division of the Order is held to the same nine purposes, declared in the Preamble to the National Constitution."
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <p class="max-w-2xl font-display text-2xl leading-snug text-green">
+      It is hereby declared that the purpose of this Organization, The Ancient Order of Hibernians
+      in America, Inc. is&hellip;
+    </p>
+
+    <ol class="mt-12 border-t border-rule">
+      {
+        purposes.map((purpose, i) => (
+          <li class="grid gap-x-8 gap-y-2 border-b border-rule py-6 sm:grid-cols-[4rem_minmax(0,1fr)]">
+            <span class="eyebrow pt-2 text-gold">{String(i + 1).padStart(2, '0')}</span>
+            <span class="font-display text-xl leading-snug text-ink sm:text-2xl">{purpose}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <section class="mt-20 grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h2 class="eyebrow text-oxblood">Friendship, Unity, and Christian Charity</h2>
+        <p class="mt-5 leading-relaxed text-ink-soft">
+          The motto is older than the American Order itself. The Hibernians trace their roots to the
+          late 1500s in Ireland, when the Order&rsquo;s forerunners guarded priests who said Mass in
+          the glens in defiance of English law. The same three words have carried through every
+          division since.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-soft">
+          In Columbus, that work has meant a hall open since 1988, a food pantry, support for
+          parishes at home and in Ireland, and a standing commitment to the cause of Irish unity.
+        </p>
+      </div>
+
+      <div class="border border-rule bg-paper-raised p-8">
+        <h3 class="font-display text-2xl font-semibold text-green">Stand with us</h3>
+        <p class="mt-4 text-ink-soft">
+          If these are your principles too, and you meet the Order&rsquo;s requirements, we would be
+          glad to hear from you.
+        </p>
+        <a
+          href={site.joinUrl}
+          class="eyebrow mt-8 block bg-green px-6 py-4 text-center text-paper transition-colors hover:bg-oxblood"
+        >
+          Join the AOH
+        </a>
+        <p class="mt-6 border-t border-rule pt-6 text-sm text-ink-soft">
+          Read more about <a
+            href="/committees"
+            class="text-oxblood underline underline-offset-4">the committees and charities</a
+          > that carry this out.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
