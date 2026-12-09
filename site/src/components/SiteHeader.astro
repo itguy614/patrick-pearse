@@ -15,10 +15,6 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
         height="615"
         class="h-12 w-auto sm:h-14 lg:h-16"
       />
-      <span class="hidden border-l border-rule pl-5 leading-tight xl:block">
-        <span class="block font-display text-sm font-semibold text-green">{site.division}</span>
-        <span class="eyebrow block text-ink-faint">{site.region}</span>
-      </span>
     </a>
 
     <nav aria-label="Primary" class="ml-auto hidden items-stretch lg:flex">
@@ -31,7 +27,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
                 aria-expanded="false"
                 aria-haspopup="true"
                 class:list={[
-                  'eyebrow flex items-center gap-1.5 border-b-2 px-4 transition-colors',
+                  'eyebrow flex items-center gap-1.5 whitespace-nowrap border-b-2 px-4 transition-colors',
                   item.children.some((c) => isActive(c.href))
                     ? 'border-oxblood text-green'
                     : 'border-transparent text-ink-soft group-hover:border-gold group-hover:text-green',
@@ -60,7 +56,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
             <a
               href={item.href}
               class:list={[
-                'eyebrow flex items-center border-b-2 px-4 transition-colors',
+                'eyebrow flex items-center whitespace-nowrap border-b-2 px-4 transition-colors',
                 isActive(item.href)
                   ? 'border-oxblood text-green'
                   : 'border-transparent text-ink-soft hover:border-gold hover:text-green',

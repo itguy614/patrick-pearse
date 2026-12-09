@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+
+// The nine purposes, from the Preamble to the AOH National Constitution.
+const purposes = [
+  'To promote Friendship, Unity and Christian Charity',
+  'To foster and sustain loyalty to country and community',
+  'To aid and advance by all legitimate means the aspirations and endeavors of the Irish people for complete and absolute independence, promoting peace (with justice) and unity for all Ireland',
+  'To foster the ideals and perpetuate the history and traditions of the Irish people',
+  'To promote Irish culture',
+  'To encourage civic participation',
+  'To encourage an equitable U.S. Immigration law for Ireland, and to cooperate with all groups for a fair American Immigration Policy',
+  'To accept and support, without prejudice, the concept of free expression of religious practices for the people of the world',
+  'To protect and defend all life born and unborn',
+];
+---
+
+<BaseLayout
+  title="Join the AOH"
+  description="How to join the Patrick H. Pearse Division of the Ancient Order of Hibernians in Columbus, Ohio — what the Order stands for, who is eligible, and how to apply."
+>
+  <PageHeader
+    eyebrow="Membership"
+    title="Join the AOH"
+    lede="America's oldest Irish Catholic fraternal organization has been in Franklin County since 1876. Here is what we stand for, and how to come in."
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <section>
+      <h2 class="eyebrow text-oxblood">The purposes of the Order</h2>
+      <p class="mt-4 max-w-2xl text-ink-soft">
+        From the Preamble to the Ancient Order of Hibernians National Constitution.
+      </p>
+      <ol class="mt-8 grid gap-x-12 border-t border-rule sm:grid-cols-2">
+        {
+          purposes.map((purpose, i) => (
+            <li class="flex gap-5 border-b border-rule py-5">
+              <span class="eyebrow shrink-0 pt-1 text-gold">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="text-ink-soft">{purpose}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mt-20 grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h2 class="eyebrow text-oxblood">Who may join</h2>
+        <p class="mt-5 leading-relaxed text-ink-soft">
+          Membership is confined exclusively to males residing in the United States who can prove
+          their Irish ancestry or who have been legally adopted by those of Irish Ancestry, or be a
+          member of the Roman Catholic clergy, or be enrolled as a Seminarian regardless of
+          ancestry if they meet all other requirements and be a practicing Roman Catholic.
+        </p>
+        <p class="mt-6 leading-relaxed text-ink-soft">
+          If that describes you, you are welcome here. The surest first step is simply to come to a
+          business meeting &mdash; they are held the first Thursday of each month and are open to
+          the public &mdash; or to one of our Friday music nights at {site.hall}.
+        </p>
+      </div>
+
+      <div class="border border-rule bg-paper-raised p-8">
+        <h3 class="font-display text-2xl font-semibold text-green">Apply</h3>
+        <p class="mt-4 text-ink-soft">
+          Applications are handled through the national AOH. Tell them you are applying to the
+          Patrick H. Pearse Division, Franklin County, Ohio.
+        </p>
+        <a
+          href={site.joinUrl}
+          class="eyebrow mt-8 block bg-green px-6 py-4 text-center text-paper transition-colors hover:bg-oxblood"
+        >
+          Start an application
+        </a>
+        <p class="mt-6 border-t border-rule pt-6 text-sm text-ink-soft">
+          Questions first? Write to <a
+            href={`mailto:${site.email}`}
+            class="text-oxblood underline underline-offset-4">{site.email}</a
+          > or call {site.phone}.
+        </p>
+      </div>
+    </section>
+
+    <p class="mt-16 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
+      Annual dues and the rates for retired, student, veteran and clergy members are listed on the <a
+        href="/pay-dues"
+        class="text-oxblood underline underline-offset-4">dues page</a
+      >.
+    </p>
+  </div>
+</BaseLayout>

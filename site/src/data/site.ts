@@ -5,6 +5,7 @@ export const site = {
   motto: 'Friendship, Unity, and Christian Charity',
   hall: 'Tara Hall',
   address: '274 E. Innis Ave., Columbus, Ohio 43207',
+  phone: '(614) 444-5949',
   mapUrl: 'https://www.google.com/maps/place/274+E+Innis+Ave,+Columbus,+OH+43207',
   email: 'tarahallcolumbus@gmail.com',
   facebook: 'https://www.facebook.com/AOHColumbus/',
@@ -17,20 +18,42 @@ export type NavLink = { label: string; href: string; children?: NavLink[]; exter
 export const nav: NavLink[] = [
   {
     label: 'About',
-    href: '/about',
+    href: '/officers',
     children: [
       { label: 'Officers', href: '/officers' },
-      { label: 'Past Presidents', href: '/past-presidents' },
       { label: 'Division History', href: '/division-history' },
       { label: 'National History', href: '/national-history' },
       { label: 'Patrick Pearse', href: '/patrick-pearse' },
       { label: 'Commodore Barry', href: '/commodore-barry' },
-      { label: 'Commodore Barry Award', href: '/commodore-barry-award' },
-      { label: 'Hibernian of the Year', href: '/hibernian-of-the-year' },
       { label: 'The Great Irish Hunger', href: '/great-irish-hunger' },
+      { label: 'Songs of the Order', href: '/songs' },
     ],
   },
-  { label: 'Events', href: '/events' },
+  {
+    label: 'Honours',
+    href: '/past-presidents',
+    children: [
+      { label: 'Past Presidents', href: '/past-presidents' },
+      { label: 'Commodore Barry Award', href: '/commodore-barry-award' },
+      { label: 'Hibernian of the Year', href: '/hibernian-of-the-year' },
+    ],
+  },
+  {
+    label: 'Events',
+    href: '/events',
+    children: [
+      { label: 'Calendar', href: '/events' },
+      { label: 'The Division Year', href: '/traditions' },
+    ],
+  },
+  {
+    label: 'Get Involved',
+    href: '/join',
+    children: [
+      { label: 'Join the AOH', href: '/join' },
+      { label: 'Committees & Charities', href: '/committees' },
+      { label: 'Pay Dues', href: '/pay-dues' },
+    ],
+  },
   { label: 'Irish Links', href: '/irish-links' },
-  { label: 'Pay Dues', href: '/pay-dues' },
 ];

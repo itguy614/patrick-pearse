@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+
+const committees = [
+  {
+    name: 'Catholic Action',
+    detail: 'Coordinates all relations between Church activities and the Division.',
+  },
+  {
+    name: 'Missions & Charities',
+    detail: 'Coordinates and handles all charitable causes and donations.',
+  },
+  {
+    name: 'Veterans Affairs',
+    detail:
+      'Serves as a resource to promote Veteran causes both internal and external to the Division.',
+  },
+  {
+    name: 'Freedom for All Ireland',
+    detail:
+      'Serves as a resource to promote Irish Unity and to update the Division on all developments in that regard.',
+  },
+  {
+    name: 'Committee on the Sick',
+    detail: 'Manages and coordinates the Hibernian Prayer List for the Division.',
+  },
+  {
+    name: 'Home Committee',
+    detail: 'Serves as a communication mechanism between Tara Hall and the Division.',
+  },
+  {
+    name: 'Standing Committee',
+    detail:
+      'Handles all filed grievances between members and serves as the arbiter in such cases.',
+  },
+];
+
+const charities = [
+  'St. Ladislas Food Pantry',
+  'Freedom for All Ireland',
+  'Project St. Patrick',
+  "Dead Theologian's Society",
+  'Other local, state and national charities',
+];
+---
+
+<BaseLayout
+  title="Committees & Charities"
+  description="The standing committees of the Patrick H. Pearse Division and the charitable causes the division supports."
+>
+  <PageHeader
+    eyebrow="How the work gets done"
+    title="Committees & Charities"
+    lede="Christian Charity is the third of the Order's three principles, and most of it runs through these committees."
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <section>
+      <h2 class="eyebrow border-b border-rule pb-3 text-oxblood">Standing committees</h2>
+      <dl class="mt-2">
+        {
+          committees.map((committee) => (
+            <div class="grid gap-x-10 gap-y-1 border-b border-rule py-5 sm:grid-cols-[16rem_minmax(0,1fr)]">
+              <dt class="font-display text-xl font-semibold text-green">{committee.name}</dt>
+              <dd class="text-ink-soft">{committee.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-6 text-sm text-ink-faint">
+        Committee chairs are listed with the <a
+          href="/officers"
+          class="text-oxblood underline underline-offset-4">division officers</a
+        >.
+      </p>
+    </section>
+
+    <section class="mt-20">
+      <h2 class="eyebrow border-b border-rule pb-3 text-oxblood">Charitable activities</h2>
+      <ul class="mt-6 grid gap-x-12 sm:grid-cols-2">
+        {
+          charities.map((charity) => (
+            <li class="flex items-baseline gap-4 border-b border-rule py-4 text-ink-soft">
+              <span class="h-px w-4 shrink-0 translate-y-[-0.3em] bg-gold" />
+              {charity}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <p class="mt-16 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
+      Want to take a hand in any of this? Come to a business meeting &mdash; first Thursday of the
+      month, open to the public &mdash; or write to <a
+        href={`mailto:${site.email}`}
+        class="text-oxblood underline underline-offset-4">{site.email}</a
+      >.
+    </p>
+  </div>
+</BaseLayout>

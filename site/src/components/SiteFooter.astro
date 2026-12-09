@@ -25,14 +25,17 @@ const columns = [
       <address class="mt-5 not-italic leading-relaxed">
         <a href={site.mapUrl} class="hover:text-paper">{site.hall}<br />{site.address}</a>
       </address>
-      <a href={`mailto:${site.email}`} class="mt-3 inline-block hover:text-paper">{site.email}</a>
+      <a href={`tel:${site.phone.replace(/[^0-9]/g, '')}`} class="mt-3 block hover:text-paper"
+        >{site.phone}</a
+      >
+      <a href={`mailto:${site.email}`} class="inline-block hover:text-paper">{site.email}</a>
     </div>
 
     {
       columns.map((col) => (
         <div>
           <p class="eyebrow border-b border-paper/15 pb-2 text-gold">{col.title}</p>
-          <ul class="mt-4 space-y-2">
+          <ul class="mt-4 flex flex-col gap-2">
             {col.links.map((link) => (
               <li>
                 <a href={link.href} class="transition-colors hover:text-paper">

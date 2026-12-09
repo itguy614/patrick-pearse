@@ -21,6 +21,16 @@ const tiers = [
 ];
 
 const returnUrl = 'https://patrickpearse.com/pay-dues';
+
+// Rates as published in the division's New Member Book. The PayPal buttons above
+// add a $2.00 processing fee on top of these.
+const schedule = [
+  { member: 'Regular Member', rate: '$40.00' },
+  { member: 'Retired Member', rate: '$30.00' },
+  { member: 'Student Member', rate: '$30.00' },
+  { member: 'U.S. Military Veteran Member', rate: '$30.00, and receive a Veteran Pin' },
+  { member: 'Catholic Clergy', rate: 'Free' },
+];
 ---
 
 <BaseLayout
@@ -61,7 +71,7 @@ const returnUrl = 'https://patrickpearse.com/pay-dues';
             <p class="mt-5 font-display text-5xl font-semibold text-ink">
               ${tier.amount}
             </p>
-            <ul class="mt-5 flex-1 space-y-1 text-sm text-ink-soft">
+            <ul class="mt-5 flex flex-1 flex-col gap-1 text-sm text-ink-soft">
               <li>{tier.dues}</li>
               <li>{tier.fee}</li>
             </ul>
@@ -75,6 +85,24 @@ const returnUrl = 'https://patrickpearse.com/pay-dues';
         ))
       }
     </div>
+
+    <section class="mt-20">
+      <h2 class="eyebrow border-b border-rule pb-3 text-oxblood">Full dues schedule</h2>
+      <p class="mt-5 max-w-2xl text-ink-soft">
+        Dues are paid in February of each year. The rates below are the dues themselves; paying
+        online adds a $2.00 PayPal processing fee.
+      </p>
+      <dl class="mt-8">
+        {
+          schedule.map((row) => (
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 border-b border-rule py-4">
+              <dt class="font-display text-lg font-semibold text-green">{row.member}</dt>
+              <dd class="text-ink-soft">{row.rate}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
 
     <p class="mt-12 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
       If you have not already received prior approval from the Division President for a discounted

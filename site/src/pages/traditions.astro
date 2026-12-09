@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+
+const regular = [
+  {
+    name: 'First Saturday Mass',
+    when: 'Monthly',
+    detail: 'Rotating parishes, with breakfast and fellowship to follow.',
+  },
+  {
+    name: 'Traditional Music Nights',
+    when: 'Every Friday',
+    detail: 'Trad sessions at Tara Hall.',
+  },
+  {
+    name: 'Birthday Night Celebration',
+    when: 'Monthly',
+    detail: 'At Tara Hall.',
+  },
+];
+
+const year = [
+  {
+    name: 'Tara Hall Cleanup',
+    when: 'Early March',
+    detail: 'The Saturday before green season — all hands on the hall.',
+  },
+  {
+    name: 'Proclamation Day Celebration',
+    when: 'Early March',
+    detail: 'Marking the reading of the Proclamation of the Irish Republic.',
+  },
+  {
+    name: "St. Patrick's Day Celebration",
+    when: 'March 17th',
+    detail: 'The year’s high day at Tara Hall.',
+  },
+  {
+    name: 'Freedom for All Ireland Road Bowling',
+    when: 'Late April',
+    detail: 'The old Irish road game, played for the Freedom for All Ireland fund.',
+  },
+  {
+    name: 'Division Golf Outing',
+    when: 'Early June',
+    detail: 'An annual outing in aid of the division’s charitable work.',
+  },
+  {
+    name: 'Dublin Irish Festival Parade & Beer Truck',
+    when: 'Early August',
+    detail: 'The division marches, and works the beer truck.',
+  },
+  {
+    name: 'Commodore Barry Day',
+    when: 'Early September',
+    detail: 'A national holiday of the Order, honouring the father of the U.S. Navy.',
+  },
+  {
+    name: 'Celtic New Year',
+    when: 'November',
+    detail: 'Samhain — the turn of the Celtic year.',
+  },
+];
+
+const conventions = [
+  { name: 'National Convention', when: 'Biannually', detail: 'In a rotating location.' },
+  { name: 'State Convention', when: 'Biannually', detail: 'In a rotating location.' },
+];
+
+const groups = [
+  { title: 'Through the month', items: regular },
+  { title: 'Through the year', items: year },
+  { title: 'Conventions', items: conventions },
+];
+---
+
+<BaseLayout
+  title="The Division Year"
+  description="The recurring traditions of the Patrick H. Pearse Division — weekly music nights, First Saturday Mass, Proclamation Day, road bowling, Commodore Barry Day and the Celtic New Year."
+>
+  <PageHeader
+    eyebrow="Our traditions"
+    title="The Division Year"
+    lede="Beyond the meetings, the division keeps a rhythm of its own. These are the nights and days that come round every year."
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <div class="flex flex-col gap-16">
+      {
+        groups.map((group) => (
+          <section>
+            <h2 class="eyebrow border-b border-rule pb-3 text-oxblood">{group.title}</h2>
+            <dl class="mt-2">
+              {group.items.map((item) => (
+                <div class="grid gap-x-8 gap-y-1 border-b border-rule py-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
+                  <dt class="eyebrow pt-1 text-ink-faint">{item.when}</dt>
+                  <dd>
+                    <span class="block font-display text-xl font-semibold text-green">
+                      {item.name}
+                    </span>
+                    <span class="mt-1 block text-ink-soft">{item.detail}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))
+      }
+    </div>
+
+    <p class="mt-14 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
+      Dates for this year are posted on the <a
+        href="/events"
+        class="text-oxblood underline underline-offset-4">calendar</a
+      >. Everyone is welcome at the music nights and at our business meetings &mdash; come to {
+        site.hall
+      } and introduce yourself.
+    </p>
+  </div>
+</BaseLayout>
