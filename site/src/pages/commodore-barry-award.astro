@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Figure from '../components/Figure.astro';
+import awardWinners from '../assets/barry-award-winners.jpg';
+import { site } from '../data/site';
+
+// Transcribed from the division's New Member Book; spellings follow that record.
+// 1999 is not listed in the book, and 2003 records two recipients.
+const recipients = [
+  { year: '1990', name: 'William A. Leddy' },
+  { year: '1991', name: 'Rev. Fr. Robert G. Harwick' },
+  { year: '1992', name: "John C. O'Connor" },
+  { year: '1993', name: 'William E. Powers, Jr.' },
+  { year: '1994', name: 'Francis Gerard Curran, Jr.' },
+  { year: '1995', name: 'James R. Fath' },
+  { year: '1996', name: 'Kevin J. Talty' },
+  { year: '1997', name: 'James R. Wade, Jr.' },
+  { year: '1998', name: 'J. Thomas Davis' },
+  { year: '2000', name: 'J. Michael Finn' },
+  { year: '2001', name: 'James T. Moore' },
+  { year: '2002', name: 'James B. Hacker, Jr.' },
+  { year: '2003', name: 'Fr. Stephen Hayes, O.P. & Glenn Hagan' },
+  { year: '2004', name: 'Francis B. Doyle' },
+  { year: '2005', name: 'Patrick J. Fahy' },
+  { year: '2006', name: 'Michael T. Coleman' },
+  { year: '2007', name: 'James B. Casey' },
+  { year: '2008', name: 'Gregory J. Brown' },
+  { year: '2009', name: 'Ronald J. Hagan' },
+  { year: '2010', name: 'Michael L. McGroarty' },
+  { year: '2011', name: 'J. D. Richardson' },
+  { year: '2012', name: 'John H. Coy' },
+  { year: '2013', name: 'Ricky L. Lovell' },
+  { year: '2014', name: 'Donald Schlegel' },
+  { year: '2015', name: 'John Crossin' },
+  { year: '2016', name: 'Chris L. Konik' },
+  { year: '2017', name: 'Daniel R. Eakin' },
+  { year: '2018', name: 'Chris R. Fulcher' },
+  { year: '2019', name: 'Ed Norris' },
+  { year: '2020', name: 'Kathy Sullivan' },
+];
+---
+
+<BaseLayout
+  title="Commodore Barry Award"
+  description="Recipients of the Commodore Barry Award, the Patrick H. Pearse Division's highest honour, presented annually since 1990."
+>
+  <PageHeader
+    eyebrow="Since 1990"
+    title="Commodore Barry Award"
+    lede="The division's highest honour, named for the father of the United States Navy and presented each year to a member whose service stands out."
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <Figure
+      src={awardWinners}
+      alt="Past recipients of the Commodore Barry Award standing together in AOH sashes at Tara Hall."
+      caption="Past recipients of the Commodore Barry Award, gathered at Tara Hall."
+      width={1400}
+      class="mx-auto mb-16 mt-0 max-w-4xl"
+    />
+
+    <ol class="border-t border-rule gap-x-16 sm:columns-2">
+      {
+        recipients.map((recipient) => (
+          <li class="flex break-inside-avoid flex-wrap items-baseline justify-between gap-x-6 border-b border-rule py-4">
+            <span class="eyebrow text-ink-faint">{recipient.year}</span>
+            <span class="font-display text-lg font-semibold text-green">{recipient.name}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mt-12 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
+      Read about <a href="/commodore-barry" class="text-oxblood underline underline-offset-4"
+        >Commodore John Barry</a
+      >, for whom the award is named. Compiled from the division&rsquo;s New Member Book &mdash; if
+      you can fill a gap or correct a name, please write to <a
+        href={`mailto:${site.email}`}
+        class="text-oxblood underline underline-offset-4">{site.email}</a
+      >.
+    </p>
+  </div>
+</BaseLayout>
