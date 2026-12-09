@@ -1,0 +1,338 @@
+---
+interface Props {
+  limit?: number;
+  showGrid?: boolean;
+}
+
+const { limit = 0, showGrid = true } = Astro.props;
+---
+
+<section
+  class="events"
+  data-events-calendar
+  data-limit={limit}
+  data-show-grid={showGrid ? 'true' : 'false'}
+>
+  <div class:list={['grid gap-12', showGrid && 'lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]']}>
+    {
+      showGrid && (
+        <div class="lg:sticky lg:top-24 lg:self-start">
+          <div class="border border-rule bg-paper-raised p-5">
+            <div class="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                data-cal-prev
+                aria-label="Previous month"
+                class="px-2 py-1 text-ink-faint transition-colors hover:text-oxblood"
+              >
+                &larr;
+              </button>
+              <p data-cal-month class="font-display text-lg font-semibold text-green" />
+              <button
+                type="button"
+                data-cal-next
+                aria-label="Next month"
+                class="px-2 py-1 text-ink-faint transition-colors hover:text-oxblood"
+              >
+                &rarr;
+              </button>
+            </div>
+            <div
+              data-cal-weekdays
+              class="mt-4 grid grid-cols-7 gap-1 border-b border-rule pb-2 text-center"
+            />
+            <div data-cal-grid class="mt-2 grid grid-cols-7 gap-1" />
+            <p class="mt-4 flex items-center gap-2 border-t border-rule pt-3 text-xs text-ink-faint">
+              <span class="inline-block h-1.5 w-1.5 rounded-full bg-oxblood" />
+              Day has events
+            </p>
+          </div>
+        </div>
+      )
+    }
+
+    <div>
+      <p data-cal-status class="text-ink-faint">Loading the calendar&hellip;</p>
+      <ol data-cal-list class="hidden"></ol>
+      <p data-cal-updated class="eyebrow mt-8 hidden text-ink-faint"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .events :global([data-cal-day]) {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    position: relative;
+    border: 1px solid transparent;
+    color: var(--color-ink-soft);
+    transition: all 0.15s ease;
+  }
+  .events :global([data-cal-day][data-muted]) {
+    color: var(--color-ink-faint);
+    opacity: 0.45;
+  }
+  .events :global([data-cal-day][data-today]) {
+    font-weight: 700;
+    color: var(--color-green);
+    border-color: var(--color-rule);
+  }
+  .events :global([data-cal-day][data-has-events]) {
+    cursor: pointer;
+    color: var(--color-green);
+    font-weight: 600;
+  }
+  .events :global([data-cal-day][data-has-events]::after) {
+    content: '';
+    position: absolute;
+    bottom: 0.3rem;
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 9999px;
+    background: var(--color-oxblood);
+  }
+  .events :global([data-cal-day][data-has-events]:hover) {
+    background: var(--color-paper-sunk);
+  }
+  .events :global([data-cal-day][data-selected]) {
+    background: var(--color-green);
+    color: var(--color-paper);
+    border-color: var(--color-green);
+  }
+  .events :global([data-cal-day][data-selected]::after) {
+    background: var(--color-gold);
+  }
+</style>
+
+<script>
+  type CalendarEvent = {
+    uid: string;
+    title: string;
+    description: string;
+    location: string;
+    start: string;
+    end: string;
+    allDay: boolean;
+  };
+
+  const TZ = 'America/New_York';
+  const dayKeyFmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  const timeFmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: TZ,
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  const dayNumFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, day: 'numeric' });
+  const weekdayFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short' });
+  const monthLongFmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: TZ,
+    month: 'long',
+    year: 'numeric',
+  });
+  const monthShortFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short' });
+  const fullDateFmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: TZ,
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  });
+
+  const dayKey = (d: Date) => dayKeyFmt.format(d);
+
+  function formatTimeRange(event: CalendarEvent) {
+    if (event.allDay) return 'All day';
+    const start = timeFmt.format(new Date(event.start));
+    const end = timeFmt.format(new Date(event.end));
+    return start === end ? start : `${start} – ${end}`;
+  }
+
+  function init(root: HTMLElement) {
+    const limit = Number(root.dataset.limit ?? 0);
+    const showGrid = root.dataset.showGrid === 'true';
+    const statusEl = root.querySelector<HTMLElement>('[data-cal-status]')!;
+    const listEl = root.querySelector<HTMLOListElement>('[data-cal-list]')!;
+    const updatedEl = root.querySelector<HTMLElement>('[data-cal-updated]')!;
+
+    let events: CalendarEvent[] = [];
+    let byDay = new Map<string, CalendarEvent[]>();
+    let cursor = new Date();
+    let selectedDay: string | null = null;
+
+    function renderList() {
+      const todayKey = dayKey(new Date());
+      let shown = selectedDay
+        ? (byDay.get(selectedDay) ?? [])
+        : events.filter((e) => dayKey(new Date(e.end)) >= todayKey);
+
+      if (limit > 0 && !selectedDay) shown = shown.slice(0, limit);
+
+      if (!shown.length) {
+        listEl.classList.add('hidden');
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = selectedDay
+          ? 'No events on this day.'
+          : 'No upcoming events are posted right now. Check back soon.';
+        return;
+      }
+
+      statusEl.classList.add('hidden');
+      listEl.classList.remove('hidden');
+      listEl.replaceChildren(
+        ...shown.map((event) => {
+          const date = new Date(event.start);
+          const li = document.createElement('li');
+          li.className =
+            'group grid grid-cols-[3.75rem_minmax(0,1fr)] gap-5 border-b border-rule py-5 first:border-t';
+
+          const stamp = document.createElement('div');
+          stamp.className = 'text-center';
+          stamp.innerHTML = `
+            <span class="eyebrow block text-oxblood">${monthShortFmt.format(date)}</span>
+            <span class="block font-display text-3xl font-semibold leading-none text-green">${dayNumFmt.format(date)}</span>
+            <span class="mt-1 block text-xs text-ink-faint">${weekdayFmt.format(date)}</span>`;
+
+          const body = document.createElement('div');
+          const title = document.createElement('h3');
+          title.className = 'font-display text-xl font-semibold text-ink';
+          title.textContent = event.title || 'Event';
+
+          const meta = document.createElement('p');
+          meta.className = 'mt-1 text-sm text-ink-soft';
+          meta.textContent = [formatTimeRange(event), event.location.split('\n')[0]]
+            .filter(Boolean)
+            .join('  ·  ');
+          body.append(title, meta);
+
+          if (event.description.trim()) {
+            const desc = document.createElement('p');
+            desc.className = 'mt-2 text-sm leading-relaxed text-ink-soft';
+            desc.textContent = event.description.trim();
+            body.append(desc);
+          }
+
+          li.append(stamp, body);
+          return li;
+        }),
+      );
+
+      if (selectedDay) {
+        const clear = document.createElement('li');
+        clear.className = 'pt-5';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'eyebrow text-oxblood hover:underline';
+        btn.textContent = '← Back to all upcoming';
+        btn.addEventListener('click', () => {
+          selectedDay = null;
+          render();
+        });
+        clear.append(btn);
+        listEl.append(clear);
+      }
+    }
+
+    function renderGrid() {
+      if (!showGrid) return;
+      const monthEl = root.querySelector<HTMLElement>('[data-cal-month]')!;
+      const gridEl = root.querySelector<HTMLElement>('[data-cal-grid]')!;
+      const weekdaysEl = root.querySelector<HTMLElement>('[data-cal-weekdays]')!;
+
+      monthEl.textContent = monthLongFmt.format(cursor);
+
+      if (!weekdaysEl.childElementCount) {
+        weekdaysEl.replaceChildren(
+          ...['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => {
+            const el = document.createElement('span');
+            el.className = 'eyebrow text-ink-faint';
+            el.textContent = d;
+            el.setAttribute('aria-label', weekdayFmt.format(new Date(2024, 8, 1 + i)));
+            return el;
+          }),
+        );
+      }
+
+      const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+      const start = new Date(first);
+      start.setDate(1 - first.getDay());
+      const todayKey = dayKey(new Date());
+
+      const cells = Array.from({ length: 42 }, (_, i) => {
+        const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i, 12);
+        const key = dayKey(date);
+        const dayEvents = byDay.get(key) ?? [];
+
+        const cell = document.createElement(dayEvents.length ? 'button' : 'div');
+        cell.setAttribute('data-cal-day', '');
+        cell.textContent = String(date.getDate());
+
+        if (date.getMonth() !== cursor.getMonth()) cell.setAttribute('data-muted', '');
+        if (key === todayKey) cell.setAttribute('data-today', '');
+        if (key === selectedDay) cell.setAttribute('data-selected', '');
+
+        if (dayEvents.length && cell instanceof HTMLButtonElement) {
+          cell.type = 'button';
+          cell.setAttribute('data-has-events', '');
+          cell.setAttribute(
+            'aria-label',
+            `${fullDateFmt.format(date)} — ${dayEvents.length} event${dayEvents.length > 1 ? 's' : ''}`,
+          );
+          cell.addEventListener('click', () => {
+            selectedDay = selectedDay === key ? null : key;
+            render();
+          });
+        }
+        return cell;
+      });
+
+      gridEl.replaceChildren(...cells);
+    }
+
+    function render() {
+      renderGrid();
+      renderList();
+    }
+
+    async function load() {
+      try {
+        const response = await fetch('/api/events.json');
+        if (!response.ok) throw new Error(String(response.status));
+        const data: { events: CalendarEvent[]; fetchedAt: string } = await response.json();
+
+        events = data.events;
+        byDay = new Map();
+        for (const event of events) {
+          const key = dayKey(new Date(event.start));
+          byDay.set(key, [...(byDay.get(key) ?? []), event]);
+        }
+
+        updatedEl.textContent = `Synced from the division calendar · ${new Date(data.fetchedAt).toLocaleString()}`;
+        updatedEl.classList.remove('hidden');
+        render();
+      } catch {
+        statusEl.innerHTML =
+          'The calendar could not be loaded right now. Please see our <a class="text-oxblood underline" href="https://www.facebook.com/AOHColumbus/">Facebook page</a> for the latest events.';
+      }
+    }
+
+    root.querySelector('[data-cal-prev]')?.addEventListener('click', () => {
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1);
+      render();
+    });
+    root.querySelector('[data-cal-next]')?.addEventListener('click', () => {
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+      render();
+    });
+
+    load();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-events-calendar]').forEach(init);
+</script>

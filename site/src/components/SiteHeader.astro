@@ -1,0 +1,115 @@
+---
+import { nav, site } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<header class="sticky top-0 z-50 border-b border-rule/70 bg-paper/90 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-stretch gap-6 px-5 sm:px-8">
+    <a href="/" class="flex items-center gap-3 py-3">
+      <img src="/img/aoh-crest.svg" alt="" width="40" height="40" class="h-10 w-10" />
+      <span class="leading-none">
+        <span class="eyebrow block text-ink-faint">{site.region}</span>
+        <span class="block font-display text-base font-semibold tracking-tight text-green"
+          >Ancient Order of Hibernians</span
+        >
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="ml-auto hidden items-stretch lg:flex">
+      {
+        nav.map((item) =>
+          item.children ? (
+            <div class="group relative flex items-stretch">
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class:list={[
+                  'eyebrow flex items-center gap-1.5 border-b-2 px-4 transition-colors',
+                  item.children.some((c) => isActive(c.href))
+                    ? 'border-oxblood text-green'
+                    : 'border-transparent text-ink-soft group-hover:border-gold group-hover:text-green',
+                ]}
+              >
+                {item.label}
+                <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true" fill="none">
+                  <path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </button>
+              <div class="invisible absolute left-0 top-full w-60 translate-y-1 border border-rule bg-paper-raised opacity-0 shadow-[0_18px_40px_-20px_rgba(6,26,19,0.5)] transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                {item.children.map((child) => (
+                  <a
+                    href={child.href}
+                    class:list={[
+                      'block border-b border-rule/50 px-4 py-2.5 text-[0.9rem] transition-colors last:border-0 hover:bg-paper-sunk',
+                      isActive(child.href) ? 'text-oxblood' : 'text-ink-soft hover:text-green',
+                    ]}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class:list={[
+                'eyebrow flex items-center border-b-2 px-4 transition-colors',
+                isActive(item.href)
+                  ? 'border-oxblood text-green'
+                  : 'border-transparent text-ink-soft hover:border-gold hover:text-green',
+              ]}
+            >
+              {item.label}
+            </a>
+          ),
+        )
+      }
+      <a
+        href={site.joinUrl}
+        class="eyebrow my-3 ml-4 flex items-center bg-green px-5 text-paper transition-colors hover:bg-oxblood"
+      >
+        Join
+      </a>
+    </nav>
+
+    <details class="group ml-auto flex items-center lg:hidden">
+      <summary
+        class="eyebrow flex cursor-pointer list-none items-center gap-2 text-green [&::-webkit-details-marker]:hidden"
+      >
+        <span class="group-open:hidden">Menu</span>
+        <span class="hidden group-open:inline">Close</span>
+      </summary>
+      <div
+        class="absolute inset-x-0 top-full border-y border-rule bg-paper-raised px-5 py-4 sm:px-8"
+      >
+        {
+          nav.map((item) => (
+            <div class="border-b border-rule/50 py-2 last:border-0">
+              {item.children ? (
+                <>
+                  <span class="eyebrow block py-1 text-ink-faint">{item.label}</span>
+                  {item.children.map((child) => (
+                    <a href={child.href} class="block py-1.5 pl-4 text-ink-soft">
+                      {child.label}
+                    </a>
+                  ))}
+                </>
+              ) : (
+                <a href={item.href} class="eyebrow block py-1.5 text-green">
+                  {item.label}
+                </a>
+              )}
+            </div>
+          ))
+        }
+        <a
+          href={site.joinUrl}
+          class="eyebrow mt-4 block bg-green px-5 py-3 text-center text-paper">Join the AOH</a
+        >
+      </div>
+    </details>
+  </div>
+</header>

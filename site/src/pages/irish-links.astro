@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const sections = [
+  {
+    title: 'National Organizations',
+    links: [
+      { label: 'National Ancient Order of Hibernians', href: 'https://aoh.com/' },
+      { label: 'Ohio Ancient Order of Hibernians', href: 'https://ohioaoh.com/' },
+    ],
+  },
+  {
+    title: 'Ohio Divisions',
+    links: [
+      {
+        label: 'Cuyahoga County (Cleveland)',
+        href: 'https://www.facebook.com/AOH-LAOH-Cleveland-480905962045690',
+      },
+      { label: 'Hamilton County (Cincinnati)', href: 'http://cincinnatistpatricksaoh.org/' },
+      { label: 'Lucas County (Toledo)', href: 'https://www.facebook.com/AohToledo' },
+      { label: 'Mahoning County (Youngstown)', href: 'https://www.facebook.com/aohmahoning' },
+      {
+        label: 'Medina County (Medina)',
+        href: 'https://www.facebook.com/groups/295267787294183',
+      },
+      {
+        label: 'Montgomery County (Dayton)',
+        href: 'https://www.facebook.com/Ancient-Order-of-Hibernians-JFK-Divison1-Dayton-Ohio-109402712432523',
+      },
+      { label: 'Summit County (Akron)', href: 'http://aohakron.com/' },
+    ],
+  },
+  {
+    title: 'Columbus Irish Organizations',
+    links: [
+      { label: 'LAOH Columbus Division', href: 'https://www.laohcolumbus.com/' },
+      { label: 'Emerald Society of Columbus', href: 'http://www.emeraldsocietyofcolumbus.org/' },
+      { label: 'Daughters of Erin', href: 'http://www.daughtersoferin.org/' },
+      { label: 'Shamrock Club of Columbus', href: 'http://www.shamrockclubofcolumbus.com/' },
+      { label: 'Clann na nGael Columbus', href: 'http://www.clannnangael.org/' },
+      {
+        label: 'Greater Columbus Irish Cultural Foundation',
+        href: 'https://columbusirishculture.com/',
+      },
+    ],
+  },
+  {
+    title: 'Culture, Literature & Music',
+    links: [
+      { label: 'Gaelic League of Ohio', href: 'http://gaelicleagueohio.tripod.com/' },
+      {
+        label: 'The Irish Society of Charlotte, NC',
+        href: 'https://www.facebook.com/charlotteirishconnection/',
+      },
+      {
+        label: 'Thistle and Shamrock (NPR)',
+        href: 'http://www.npr.org/series/103063413/the-thistle-and-shamrock',
+      },
+      { label: 'Gaelic Athletic Association', href: 'http://www.gaa.ie/' },
+    ],
+  },
+  {
+    title: 'International Irish Sites',
+    links: [
+      { label: 'Mayo Ireland', href: 'http://www.mayo-ireland.ie/en/welcome.html' },
+      { label: 'Roots Ireland', href: 'http://www.rootsireland.ie/' },
+      { label: 'Irish Film & Television Network', href: 'http://www.iftn.ie/' },
+    ],
+  },
+  {
+    title: 'Links To Your Heritage',
+    links: [
+      {
+        label: 'County Monaghan Research Genealogy',
+        href: 'https://familysearch.org/wiki/en/County_Monaghan_Genealogy',
+      },
+      { label: 'Free Family Search', href: 'https://www.familysearch.org/register/1' },
+      { label: 'Irish American Heritage Museum', href: 'https://irish-us.org/' },
+      {
+        label: 'Irish Genealogical Society International',
+        href: 'http://www.irishgenealogical.org/',
+      },
+      {
+        label: 'Flyleaf Press — Sources for Irish Family History',
+        href: 'http://www.flyleaf.ie/',
+      },
+      {
+        label: 'Index of Proper Names',
+        href: 'http://adminstaff.vassar.edu/sttaylor/MacDatho/PN.html',
+      },
+      {
+        label: 'Ship Passenger Lists',
+        href: 'http://www.hmy.com/researching-your-familys-history-from-ships-passenger-lists/',
+      },
+      {
+        label: 'Building a Family Tree (for kids)',
+        href: 'http://www.aaastateofplay.com/genealogy-for-kids-building-a-family-tree/',
+      },
+      {
+        label: 'Irish American Immigration History',
+        href: 'https://www.irishdualcitizenship.org/irish-american-immigration-history/',
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Irish Links"
+  description="A directory of Irish and Irish-American organizations, cultural resources and genealogy sources, compiled by the Patrick H. Pearse Division."
+>
+  <PageHeader
+    eyebrow="Directory"
+    title="Irish Links"
+    lede="Sister divisions, Columbus Irish organizations, cultural resources and places to begin tracing your own family's road out of Ireland."
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <div class="grid gap-x-16 gap-y-14 md:grid-cols-2">
+      {
+        sections.map((section) => (
+          <section>
+            <h2 class="eyebrow border-b border-rule pb-3 text-oxblood">{section.title}</h2>
+            <ul class="mt-4">
+              {section.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    rel="noopener"
+                    class="group flex items-baseline justify-between gap-4 border-b border-rule/60 py-3 text-ink-soft transition-colors hover:text-green"
+                  >
+                    <span>{link.label}</span>
+                    <span class="text-gold opacity-0 transition-opacity group-hover:opacity-100">
+                      &nearr;
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

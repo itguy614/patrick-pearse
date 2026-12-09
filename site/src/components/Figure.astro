@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  credit?: string;
+  width?: number;
+  class?: string;
+}
+
+const { src, alt, caption, credit, width = 1200, class: className } = Astro.props;
+---
+
+<figure class:list={['my-10', className]}>
+  <div class="border border-rule bg-paper-sunk p-2">
+    <Image src={src} alt={alt} width={width} densities={[1, 2]} class="w-full" />
+  </div>
+  {
+    (caption || credit) && (
+      <figcaption class="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-ink-faint">
+        {caption && <span class="max-w-prose">{caption}</span>}
+        {credit && <span class="eyebrow shrink-0">{credit}</span>}
+      </figcaption>
+    )
+  }
+</figure>

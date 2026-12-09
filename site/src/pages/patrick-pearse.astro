@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Figure from '../components/Figure.astro';
+import pearsePortrait from '../assets/pearse-portrait.jpg';
+---
+
+<BaseLayout
+  title="Patrick Pearse"
+  description="Patrick Henry Pearse (Pádraig Mac Piarais), 1879–1916 — teacher, poet and leader of the Easter Rising, and the namesake of our division."
+>
+  <PageHeader
+    eyebrow="1879 – 1916"
+    title="Patrick Henry Pearse"
+    byline="By J. Michael Finn, Ohio State Historian"
+    lede="Pádraig Mac Piarais — teacher, poet, Irish nationalist and rebel, and the man for whom this division is named."
+  />
+
+  <div class="mx-auto max-w-2xl px-5 py-16 sm:px-8 prose-page">
+    <Figure
+      src={pearsePortrait}
+      alt="Black-and-white portrait of Patrick Pearse in a hat and overcoat, turned in profile."
+      caption="Patrick Henry Pearse, photographed in profile — the pose by which he is most often remembered."
+      width={900}
+      class="float-none mb-12 mt-0 sm:float-right sm:ml-8 sm:w-56"
+    />
+    <p>
+      Patrick Henry Pearse was born November 10, 1879 at 27 Great Brunswick Street, Dublin. His
+      father James Pearse was a stone carver from England; his mother Margaret Brady Pearse was from
+      County Meath, Ireland.
+    </p>
+    <p>
+      Patrick studied at Christian Brothers School in Westland Row, Dublin, then law at Royal
+      University. However, he pursued education instead, becoming fluent in Irish through his
+      aunt&rsquo;s influence. He taught Irish at Christian Brothers School and University College
+      Dublin, instructing a young James Joyce among others.
+    </p>
+    <p>
+      Pearse joined the Gaelic League in 1895 and became editor of <em>An Claidheamh Soluis</em> (The
+      Sword of Light) in 1903 for six years. He wrote:
+    </p>
+    <blockquote>
+      When the position of Ireland&rsquo;s language as her greatest heritage is once fixed, all
+      other matters will insensibly adjust themselves.
+    </blockquote>
+
+    <h2>The schoolmaster</h2>
+    <p>
+      In September 1908, Pearse founded St. Enda&rsquo;s School for boys using his savings and
+      borrowed funds. The school emphasized Irish literature, culture, and mythology through
+      bilingual education. His brother Willie joined the teaching staff, as did Thomas MacDonagh and
+      Con Colbert.
+    </p>
+    <p>
+      Pearse established St. Ita&rsquo;s, a school for girls, but financial difficulties forced its
+      closure. He traveled to the United States in February 1914 for fundraising.
+    </p>
+
+    <h2>The revolutionary</h2>
+    <p>
+      Initially a Home Rule moderate supporting John Redmond, Pearse evolved toward revolutionary
+      thinking. In 1915, he joined the secret Irish Republican Brotherhood through Thomas J.
+      Clarke&rsquo;s sponsorship and was elected to its Supreme Council. He joined the Irish
+      Volunteers and edited their newspaper <em>The Irish Volunteer</em>.
+    </p>
+    <p>
+      On August 1, 1915, at Glasnevin Cemetery, Pearse delivered an oration at Jeremiah O&rsquo;Donovan
+      Rossa&rsquo;s funeral. His famous closing words included:
+    </p>
+    <blockquote>
+      Life springs from death; and from the graves of patriot men and women spring living nations.
+    </blockquote>
+
+    <h2>Easter 1916</h2>
+    <p>
+      Pearse coordinated the Easter Rising beginning April 24, 1916. He served as Commander-in-Chief
+      and President of the Provisional Irish Republic. From the General Post Office steps, he read
+      the Proclamation of the Irish Republic as primary author and first signatory.
+    </p>
+    <p>
+      The rebellion was confined largely to Dublin due to failed German support and countermanded
+      orders. After holding out longer than expected, Pearse surrendered unconditionally on April
+      29, 1916 &ldquo;to prevent the further slaughter of unarmed people.&rdquo;
+    </p>
+    <p>
+      A military tribunal convicted Pearse and others of treason and rebellion. On May 3, 1916, he
+      was executed by firing squad. Sixteen leaders total were executed that week, including his
+      brother Willie, James Connolly, Thomas J. Clarke, Thomas MacDonagh, and Con Colbert.
+    </p>
+    <p>
+      A memorial stands over their mass grave behind Arbour Hill Military Barracks in Dublin. A
+      statue of the mythological hero Cúchulainn commemorates the rebellion in the GPO lobby.
+    </p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Figure from '../components/Figure.astro';
+import famineCrowd from '../assets/famine-getty.jpg';
+import hungerMemorialNyc from '../assets/hunger-memorial-nyc.jpg';
+import famineMemorialDublin from '../assets/famine-memorial-dublin.jpg';
+---
+
+<BaseLayout
+  title="The Great Irish Hunger"
+  description="The story of the Great Irish Hunger of 1846-1850, which took as many as one million lives and reshaped Ireland, and the memorials in New York and Dublin that commemorate it."
+>
+  <PageHeader
+    eyebrow="1846 – 1850"
+    title="The Great Irish Hunger"
+    lede="A potato blight, mass eviction, disease, and emigration combined to take as many as one million lives and reshape Ireland&rsquo;s social and cultural structure."
+  />
+
+  <div class="mx-auto max-w-2xl px-5 py-16 sm:px-8 prose-page">
+    <p>
+      It began with a blight of the potato crop that left acre upon acre of Irish farmland covered
+      with black rot. As harvests across Europe failed, the price of food soared. Subsistence-level
+      Irish farmers found their food stores rotting in their cellars, the crops they relied on to
+      pay the rent to their British and Protestant landlords destroyed. Peasants who ate the rotten
+      produce sickened and entire villages were consumed with cholera and typhus. Parish priests
+      desperate to provide for their congregations were forced to forsake buying coffins in order
+      to feed starving families, with the dead going unburied or buried only in the clothes they
+      wore when they died.
+    </p>
+    <p>
+      Landlords evicted hundreds of thousands of peasants, who then crowded into disease-infested
+      workhouses. Other landlords paid for their tenants to emigrate, sending hundreds of thousands
+      of Irish to America and other English-speaking countries. But even emigration was no panacea
+      &mdash; shipowners often crowded hundreds of desperate Irish onto rickety vessels labeled
+      &ldquo;coffin ships.&rdquo; In many cases, these ships reached port only after losing a third
+      of their passengers to disease, hunger and other causes. While Britain provided much relief
+      for Ireland&rsquo;s starving populace, many Irish criticized Britain&rsquo;s delayed response
+      &mdash; and further blamed centuries of British political oppression on the underlying causes
+      of the famine.
+    </p>
+    <p>
+      The Irish Famine of 1846-50 took as many as one million lives from hunger and disease, and
+      changed the social and cultural structure of Ireland in profound ways. The Famine also spurred
+      new waves of immigration, thus shaping the histories of the United States and Britain as
+      well. The combined forces of famine, disease and emigration depopulated the island;
+      Ireland&rsquo;s population dropped from 8 million before the Famine to 5 million years after.
+      If Irish nationalism was dormant for the first half of the nineteenth-century, the Famine
+      convinced Irish citizens and Irish-Americans of the urgent need for political change. The
+      Famine also changed centuries-old agricultural practices, hastening the end of the division
+      of family estates into tiny lots capable of sustaining life only with a potato crop.
+    </p>
+
+    <Figure
+      src={famineCrowd}
+      alt="Period engraving of a crowd of destitute people pressing against the gates of a workhouse."
+      caption="Crowds at the gates of a workhouse during the Famine years."
+      width={1000}
+    />
+
+    <h2>Irish Hunger Memorial</h2>
+    <p>
+      Designed by artist Brian Tolle, built in order to raise awareness to the famine in Ireland
+      between 1845 and 1852, this gorgeous outdoor garden sits on more than a half-acre of land in
+      the Battery Park City neighborhood of Manhattan in New York City. Famine statistics, quotes
+      and poems are displayed on an extensive surrounding wall, and inside the garden. There are
+      more than 60 types of flora from Ireland, a recreated 19th-century Irish cottage, contains
+      stones from each of Ireland&rsquo;s 32 counties, and is elevated on layers of imported
+      Kilkenny limestone plinth.
+    </p>
+
+    <Figure
+      src={hungerMemorialNyc}
+      alt="The Irish Hunger Memorial in Battery Park City, New York — a raised garden of stone and grass against the city skyline."
+      caption="The Irish Hunger Memorial, Battery Park City, New York."
+      width={1000}
+    />
+
+    <h2>Famine Memorial</h2>
+    <p>
+      &lsquo;Famine&rsquo; (1997) was commissioned by Norma Smurfit and presented to the City of
+      Dublin in 1997. The sculpture is a commemorative work dedicated to those Irish people forced
+      to emigrate during the 19th century Irish Famine. The bronze sculptures were designed and
+      crafted by Dublin sculptor Rowan Gillespie and are located on Custom House Quay in
+      Dublin&rsquo;s Docklands.
+    </p>
+
+    <Figure
+      src={famineMemorialDublin}
+      alt="Rowan Gillespie's bronze sculptures of gaunt emigrant figures walking along Custom House Quay in Dublin."
+      caption="&lsquo;Famine&rsquo; by Rowan Gillespie, Custom House Quay, Dublin."
+      width={1000}
+    />
+  </div>
+</BaseLayout>

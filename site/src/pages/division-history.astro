@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Figure from '../components/Figure.astro';
+import flags from '../assets/flags.png';
+---
+
+<BaseLayout
+  title="Division History"
+  description="The history of the Ancient Order of Hibernians in Columbus, Ohio, from the first division founded in 1876 through the Patrick H. Pearse Division's founding in 1979 and its growth to today."
+>
+  <PageHeader
+    title="The Ancient Order of Hibernians in Columbus"
+    byline="By J. Michael Finn, Division and State Historian"
+    lede="From the first Columbus division founded in 1876 to the Patrick H. Pearse Division organized in 1979 and its growth into the present day."
+  />
+
+  <div class="mx-auto max-w-2xl px-5 py-16 sm:px-8 prose-page">
+    <h2>Ancient Order of Hibernians in America</h2>
+    <p>
+      The Ancient Order of Hibernians claims roots tracing back over 400 years in Ireland, with the
+      organization name documented from 1641. The Order evolved from a need in the late 1500s to
+      protect the lives of Catholic priests.
+    </p>
+    <p>
+      In America, the organization was formally established on May 4, 1836 at St. James Church in
+      New York City to defend the Catholic Church against nativist attacks.
+    </p>
+
+    <h2>The Early History of the AOH in Columbus, Ohio</h2>
+    <p>
+      Irish immigrants from Pennsylvania established the first Columbus division in March 1876
+      after preliminary meetings held in Goodale Park. Peter Dumphey, Ohio State President from
+      Cincinnati, installed the division at the Sessions Building (118-120 North High Street).
+    </p>
+    <p>
+      Bishop Sylvester H. Rosecrans endorsed the organization, describing members as &ldquo;honest,
+      upright, intelligent, and good practical Catholics.&rdquo;
+    </p>
+    <p><strong>Key Early Milestones:</strong></p>
+    <ul>
+      <li>July 4, 1876: First public appearance in Independence Centennial parade</li>
+      <li>December 1877: Donated stained-glass window to St. Patrick&rsquo;s Church</li>
+      <li>1889: Division #4 founded at Holy Family Church</li>
+      <li>1900: Company A of the Hibernian Rifles established</li>
+    </ul>
+    <p><strong>Notable Members:</strong></p>
+    <ul>
+      <li>Michael Burns (Police Commissioner)</li>
+      <li>Thomas J. Dundon (Police Commissioner, National Treasurer)</li>
+      <li>Jerry O&rsquo;Shaughnessy (Water Commissioner)</li>
+      <li>Patrick A. Egan (Coroner)</li>
+      <li>James T. Carroll (Printer, National Secretary)</li>
+    </ul>
+    <p>The organization declined significantly in the late 1920s and 1930s.</p>
+
+    <Figure
+      src={flags}
+      alt="The Irish tricolour and the flag of the United States crossed together."
+      caption="The two flags carried side by side by Hibernians in America."
+      width={1000}
+    />
+
+    <h2>A New Division Comes to Columbus</h2>
+    <p>
+      On May 5, 1979, the Columbus Dispatch announced plans to form a new chapter. The Patrick H.
+      Pearse Division was formally organized on July 11, 1979, following Mass at St. Patrick&rsquo;s
+      Church celebrated by Father William T. O&rsquo;Shaughnessy, O.P.
+    </p>
+    <p>
+      <strong>Charter Members (19 total):</strong> Robert L. Black, Richard Bolton, James P. Comer,
+      Msgr. John T. Ditto, Ronald Eaton, Timothy Feeney, David Hartigan, William M. Malone, Thomas
+      McNally, James T. Moore, Patrick R. Moran, John C. O&rsquo;Connor, William O&rsquo;Reilly,
+      Robert E. O&rsquo;Shaughnessy Jr., Kevin J. Talty, George Ryan
+    </p>
+    <p><strong>Installed Officers (July 22, 1979):</strong></p>
+    <ul>
+      <li>Father William T. O&rsquo;Shaughnessy, O.P. &mdash; Chaplain</li>
+      <li>Terence O&rsquo;Shaughnessy &mdash; President</li>
+      <li>James P. Comer &mdash; Vice-President</li>
+      <li>Kevin Talty &mdash; Recording Secretary</li>
+      <li>William Leahy &mdash; Financial Secretary</li>
+      <li>Drew Connor &mdash; Treasurer</li>
+      <li>John Delaney &mdash; Chairman of Standing Committee</li>
+      <li>Paul Lynch &mdash; Marshall</li>
+      <li>Dave Schafhausen &mdash; Sentinel</li>
+    </ul>
+    <p><strong>Growth and Developments:</strong></p>
+    <ul>
+      <li>1988: Established permanent home at St. Patrick&rsquo;s Social Hall, named &ldquo;Tara Hall&rdquo;</li>
+      <li>1997: Reached 300 members, largest division in Ohio</li>
+      <li>1999-2003: Period of homelessness following loss of hall</li>
+      <li>2007-2009: Met at Germania Society in German Village</li>
+      <li>March 2009: Purchased building at 274 East Innis Avenue, establishing new &ldquo;Tara Hall&rdquo;</li>
+    </ul>
+    <p>
+      The division has influenced national AOH programs including flag alteration ceremonies and
+      membership drives. A fundraising campaign raised over $70,000 for St. Paul&rsquo;s Parish in
+      Belfast.
+    </p>
+    <p><strong>Organizational Motto:</strong> &ldquo;Friendship, Unity and Christian Charity&rdquo;</p>
+    <p><strong>History Updated:</strong> June 27, 2019</p>
+    <p>
+      <strong>Dedication note:</strong> Dedicated to John Joseph Cook (1851-1940), first
+      Vice-President of Division #1 in 1876 and last surviving charter member of the original 1876
+      Columbus division.
+    </p>
+  </div>
+</BaseLayout>

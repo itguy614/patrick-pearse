@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f2ede1;
+  --color-paper-raised: #fbf8f0;
+  --color-paper-sunk: #e7dfcd;
+  --color-ink: #16211b;
+  --color-ink-soft: #4b574f;
+  --color-ink-faint: #7d8880;
+  --color-green: #0e3b2c;
+  --color-green-deep: #061a13;
+  --color-gold: #b4883c;
+  --color-oxblood: #7b2d26;
+  --color-rule: #cfc5ad;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Spectral', Georgia, serif;
+  --font-label: 'Fraunces Variable', Georgia, serif;
+
+  --text-display: clamp(2.75rem, 7vw, 5.5rem);
+  --text-display--line-height: 0.95;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 0, 'WONK' 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-green-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-oxblood);
+    outline-offset: 3px;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-label);
+  font-variation-settings: 'SOFT' 0, 'WONK' 0;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Paper grain — keeps large flat fills from reading as flat digital color. */
+@utility grain {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  }
+}
+
+@utility prose-page {
+  & p {
+    margin-block: 1.1em;
+    color: var(--color-ink-soft);
+  }
+  & h2 {
+    font-size: 1.75rem;
+    margin-block: 2.2em 0.6em;
+    color: var(--color-green);
+  }
+  & h3 {
+    font-size: 1.25rem;
+    margin-block: 1.8em 0.4em;
+  }
+  & ul {
+    margin-block: 1.1em;
+    padding-left: 1.1em;
+    list-style: none;
+    color: var(--color-ink-soft);
+  }
+  & ul li {
+    position: relative;
+    margin-block: 0.4em;
+  }
+  & ul li::before {
+    content: '';
+    position: absolute;
+    left: -1.1em;
+    top: 0.75em;
+    width: 0.5em;
+    height: 1px;
+    background-color: var(--color-gold);
+  }
+  & strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  & a {
+    color: var(--color-oxblood);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-oxblood) 35%, transparent);
+  }
+  & a:hover {
+    text-decoration-color: var(--color-oxblood);
+  }
+  & blockquote {
+    margin-block: 1.6em;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--color-gold);
+    font-style: italic;
+    color: var(--color-ink-soft);
+  }
+}

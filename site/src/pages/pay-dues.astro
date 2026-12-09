@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Figure from '../components/Figure.astro';
+import taraHall from '../assets/tara-hall-exterior.jpg';
+import { site } from '../data/site';
+
+const tiers = [
+  {
+    item: 'General Membership',
+    amount: '42.00',
+    dues: '$40.00 annual dues',
+    fee: '$2.00 PayPal processing fee',
+  },
+  {
+    item: 'Student or Over 65 Membership',
+    amount: '32.00',
+    dues: '$30.00 annual dues',
+    fee: '$2.00 PayPal processing fee',
+  },
+];
+
+const returnUrl = 'https://patrickpearse.com/pay-dues';
+---
+
+<BaseLayout
+  title="Pay Dues"
+  description="Pay your annual Ancient Order of Hibernians membership dues to the Patrick H. Pearse Division online via PayPal."
+>
+  <PageHeader
+    eyebrow="Membership"
+    title="Pay Your Dues"
+    lede="Annual dues keep Tara Hall open and our charitable work going. You can pay online below with PayPal or any major card."
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <div class="grid gap-8 md:grid-cols-2">
+      {
+        tiers.map((tier) => (
+          <form
+            action="https://www.paypal.com/cgi-bin/webscr"
+            method="post"
+            target="_top"
+            class="flex flex-col border border-rule bg-paper-raised p-8"
+          >
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="pearsetreasurer@yahoo.com" />
+            <input type="hidden" name="item_name" value={tier.item} />
+            <input type="hidden" name="amount" value={tier.amount} />
+            <input type="hidden" name="shipping" value="0.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="return" value={returnUrl} />
+            <input type="hidden" name="cancel_return" value={returnUrl} />
+            <input
+              type="hidden"
+              name="cbt"
+              value="Return to Central Ohio Ancient Order of Hibernians"
+            />
+
+            <h2 class="font-display text-2xl font-semibold text-green">{tier.item}</h2>
+            <p class="mt-5 font-display text-5xl font-semibold text-ink">
+              ${tier.amount}
+            </p>
+            <ul class="mt-5 flex-1 space-y-1 text-sm text-ink-soft">
+              <li>{tier.dues}</li>
+              <li>{tier.fee}</li>
+            </ul>
+            <button
+              type="submit"
+              class="eyebrow mt-8 bg-green px-6 py-4 text-paper transition-colors hover:bg-oxblood"
+            >
+              Pay with PayPal
+            </button>
+          </form>
+        ))
+      }
+    </div>
+
+    <p class="mt-12 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
+      If you have not already received prior approval from the Division President for a discounted
+      dues rate, please email <a
+        href={`mailto:${site.email}`}
+        class="text-oxblood underline underline-offset-4">{site.email}</a
+      > before paying the student or over-65 rate.
+    </p>
+
+    <Figure
+      src={taraHall}
+      alt="The brick exterior of Tara Hall at 274 Innis Avenue, with its painted sign and Irish tricolour."
+      caption="Tara Hall, 274 E. Innis Ave. — what your dues keep open."
+      width={1100}
+      class="mt-16 max-w-2xl"
+    />
+  </div>
+</BaseLayout>

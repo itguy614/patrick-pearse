@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import EventsCalendar from '../components/EventsCalendar.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Events"
+  description="Live calendar of meetings, music and gatherings at Tara Hall, home of the Patrick H. Pearse Division of the Ancient Order of Hibernians in Columbus, Ohio."
+>
+  <PageHeader
+    eyebrow="Tara Hall"
+    title="Events & Meetings"
+    lede={`Music, meetings and gatherings at ${site.hall}. This calendar syncs directly with the division’s own schedule, so it is always current.`}
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <EventsCalendar />
+  </div>
+</BaseLayout>
