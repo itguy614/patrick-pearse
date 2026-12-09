@@ -30,7 +30,7 @@ export const nav: NavLink[] = [
     ],
   },
   {
-    label: 'Honours',
+    label: 'Honors',
     href: '/past-presidents',
     children: [
       { label: 'Past Presidents', href: '/past-presidents' },
