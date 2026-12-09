@@ -45,9 +45,9 @@ const officers = [
     <ul class="grid gap-x-12 border-t border-rule sm:grid-cols-2">
       {
         officers.map((officer) => (
-          <li class="flex flex-wrap items-baseline justify-between gap-x-6 border-b border-rule py-4">
+          <li class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-6 border-b border-rule py-4">
             <span class="eyebrow text-ink-faint">{officer.office}</span>
-            <span class="font-display text-lg font-semibold text-green">{officer.name}</span>
+            <span class="text-right font-display text-lg font-semibold text-green">{officer.name}</span>
           </li>
         ))
       }
