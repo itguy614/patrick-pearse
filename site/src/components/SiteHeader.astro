@@ -7,13 +7,17 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
 
 <header class="sticky top-0 z-50 border-b border-rule/70 bg-paper/90 backdrop-blur-sm">
   <div class="mx-auto flex max-w-6xl items-stretch gap-6 px-5 sm:px-8">
-    <a href="/" class="flex items-center gap-3 py-3">
-      <img src="/img/aoh-crest.svg" alt="" width="40" height="40" class="h-10 w-10" />
-      <span class="leading-none">
+    <a href="/" class="flex items-center gap-5 py-4">
+      <img
+        src="/img/aoh-lockup-nav.svg"
+        alt="Ancient Order of Hibernians — Irish, Catholic, American"
+        width="2401.13"
+        height="615"
+        class="h-12 w-auto sm:h-14 lg:h-16"
+      />
+      <span class="hidden border-l border-rule pl-5 leading-tight xl:block">
+        <span class="block font-display text-sm font-semibold text-green">{site.division}</span>
         <span class="eyebrow block text-ink-faint">{site.region}</span>
-        <span class="block font-display text-base font-semibold tracking-tight text-green"
-          >Ancient Order of Hibernians</span
-        >
       </span>
     </a>
 
@@ -69,13 +73,13 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
       }
       <a
         href={site.joinUrl}
-        class="eyebrow my-3 ml-4 flex items-center bg-green px-5 text-paper transition-colors hover:bg-oxblood"
+        class="eyebrow my-auto ml-5 flex items-center bg-green px-6 py-3.5 text-paper transition-colors hover:bg-oxblood"
       >
         Join
       </a>
     </nav>
 
-    <details class="group ml-auto flex items-center lg:hidden">
+    <details class="group ml-auto self-center lg:hidden">
       <summary
         class="eyebrow flex cursor-pointer list-none items-center gap-2 text-green [&::-webkit-details-marker]:hidden"
       >
