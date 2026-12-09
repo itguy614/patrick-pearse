@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import { site } from '../data/site';
+
+// Amounts and eligibility are stable; application dates change each year, so the
+// national page carries the current cycle rather than this one.
+const awards = [
+  {
+    name: 'The Irish Way',
+    amount: '$1,000',
+    who: 'High school students',
+    body: 'A summer in Ireland — living with an Irish family, studying Irish history, language, music and literature. The program has run since 1975 and is among the longest-standing of its kind.',
+  },
+  {
+    name: 'Study Abroad Scholarship',
+    amount: '$3,000',
+    who: 'College students',
+    body: 'Toward a semester or year of university study in Ireland, for students enrolled at an accredited college.',
+  },
+];
+---
+
+<BaseLayout
+  title="Scholarships"
+  description="Ancient Order of Hibernians scholarships for study in Ireland, open to members of the Patrick H. Pearse Division and their children and grandchildren."
+>
+  <PageHeader
+    eyebrow="A benefit of membership"
+    title="Scholarships"
+    lede="The Order sends young people to Ireland every year. Members' children and grandchildren are eligible."
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <div class="grid gap-8 md:grid-cols-2">
+      {
+        awards.map((award) => (
+          <article class="flex flex-col border border-rule bg-paper-raised p-8">
+            <p class="eyebrow text-oxblood">{award.who}</p>
+            <h2 class="mt-3 font-display text-2xl font-semibold text-green">{award.name}</h2>
+            <p class="mt-5 font-display text-5xl font-semibold text-ink">{award.amount}</p>
+            <p class="mt-5 flex-1 leading-relaxed text-ink-soft">{award.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <section class="mt-20 grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h2 class="eyebrow text-oxblood">Who is eligible</h2>
+        <p class="mt-5 leading-relaxed text-ink-soft">
+          Both awards are open to members of the Ancient Order of Hibernians and to their children
+          and grandchildren. If you are a member of this division, your family qualifies &mdash;
+          which is reason enough on its own to keep your dues current.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-soft">
+          Applications are judged nationally, through the Irish American Cultural Institute. The
+          award amounts and terms above hold from year to year; the application window and program
+          dates change with each cycle, so check the national page for the current round rather
+          than taking dates from us.
+        </p>
+        <p class="mt-8">
+          <ExternalLink href="https://aoh.com/scholarships/">
+            Current scholarship cycle and application forms
+          </ExternalLink>
+        </p>
+      </div>
+
+      <div class="border border-rule bg-paper-raised p-8">
+        <h3 class="font-display text-2xl font-semibold text-green">Applying from this division</h3>
+        <p class="mt-4 text-ink-soft">
+          Tell us before you apply. The division can speak to your application, and we like to know
+          when one of our families is putting a young person forward.
+        </p>
+        <p class="mt-6 border-t border-rule pt-6 text-sm text-ink-soft">
+          Write to <a
+            href={`mailto:${site.email}`}
+            class="text-oxblood underline underline-offset-4">{site.email}</a
+          > or call {site.phone}.
+        </p>
+        <p class="mt-4 text-sm text-ink-soft">
+          Not a member yet? <a
+            href="/join"
+            class="text-oxblood underline underline-offset-4">Join the AOH</a
+          >.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

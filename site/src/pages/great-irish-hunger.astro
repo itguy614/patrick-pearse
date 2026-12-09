@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Figure from '../components/Figure.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import famineCrowd from '../assets/famine-getty.jpg';
 import hungerMemorialNyc from '../assets/hunger-memorial-nyc.jpg';
 import famineMemorialDublin from '../assets/famine-memorial-dublin.jpg';
@@ -91,5 +92,23 @@ import famineMemorialDublin from '../assets/famine-memorial-dublin.jpg';
       caption="&lsquo;Famine&rsquo; by Rowan Gillespie, Custom House Quay, Dublin."
       width={1000}
     />
+
+    <h2>The Hunger today</h2>
+    <p>
+      The Order does not keep this memory as history alone. The Hibernian Hunger Project, founded
+      in 2003, commemorates the Great Hunger by working against hunger now &mdash; food drives,
+      soup kitchens and relief, launched each March.
+    </p>
+    <p>
+      In Columbus that work runs through our <a href="/committees">Missions &amp; Charities
+      committee</a>, which supports <strong>St. Ladislas Food Pantry</strong> on the south side of
+      the city. A people whose own came to this country on the coffin ships need no persuading
+      that a food pantry matters.
+    </p>
+    <p>
+      <ExternalLink href="https://aoh.com/hibernian-hunger-project/">
+        The Hibernian Hunger Project nationally
+      </ExternalLink>
+    </p>
   </div>
 </BaseLayout>

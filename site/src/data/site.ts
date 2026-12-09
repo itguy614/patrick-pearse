@@ -54,6 +54,7 @@ export const nav: NavLink[] = [
     children: [
       { label: 'Join the AOH', href: '/join' },
       { label: 'Committees & Charities', href: '/committees' },
+      { label: 'Scholarships', href: '/scholarships' },
       { label: 'Pay Dues', href: '/pay-dues' },
     ],
   },
