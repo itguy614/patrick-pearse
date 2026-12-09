@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Figure from '../components/Figure.astro';
+import pastPresidents from '../assets/past-presidents.jpg';
+import { site } from '../data/site';
+
+// Transcribed from the division's New Member Book; spellings follow that record.
+const presidents = [
+  { years: '1979', name: "Terrence O'Shaugnessy" },
+  { years: '1980', name: 'Timothy Keefe' },
+  { years: '1981', name: "Joseph O'Neil" },
+  { years: '1982', name: "John C. O'Connor" },
+  { years: '1983', name: 'Kevin J. Talty' },
+  { years: '1984', name: "Michael D'Arcy" },
+  { years: '1985', name: 'Richard Bolton' },
+  { years: '1986', name: 'James Garvey' },
+  { years: '1987', name: 'Tom Hamilton' },
+  { years: '1988 & 1993', name: 'William Leddy' },
+  { years: '1989–1990', name: 'Gerry Curran' },
+  { years: '1990–1992', name: 'Jerry Preest' },
+  { years: '1994–1995', name: 'James R. Fath' },
+  { years: '1996–1997', name: "Thomas O'Mahoney" },
+  { years: '1998–1999', name: 'Harold Hughes' },
+  { years: '2000', name: 'James Hacker' },
+  { years: '2001–2002', name: 'Ronald Hagen' },
+  { years: '2003–2004', name: 'Patrick Fahy' },
+  { years: '2005–2006', name: 'Glenn Hagan' },
+  { years: '2007–2008', name: 'Jim Wade' },
+  { years: '2009–2010', name: 'John Coy' },
+  { years: '2011', name: 'Michael Coleman' },
+  { years: '2012–2013', name: 'Patrick Visel' },
+  { years: '2014–2015', name: 'Greg Brown' },
+  { years: '2016–2017', name: 'Ed Norris' },
+  { years: '2018', name: 'Chris Konik' },
+  { years: '2019–2020', name: 'Scott Partika' },
+];
+---
+
+<BaseLayout
+  title="Past Presidents"
+  description="Every president of the Patrick H. Pearse Division of the Ancient Order of Hibernians since the division was organized in 1979."
+>
+  <PageHeader
+    eyebrow="Since 1979"
+    title="Past Presidents"
+    lede="The men who have led the Patrick H. Pearse Division since it was organized in July 1979."
+  />
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <Figure
+      src={pastPresidents}
+      alt="Past presidents of the Patrick H. Pearse Division standing together in AOH sashes at Tara Hall."
+      caption="Past presidents of the division, gathered at Tara Hall."
+      width={1400}
+      class="mx-auto mb-16 mt-0 max-w-4xl"
+    />
+
+    <ol class="border-t border-rule gap-x-16 sm:columns-2">
+      {
+        presidents.map((president) => (
+          <li class="flex break-inside-avoid flex-wrap items-baseline justify-between gap-x-6 border-b border-rule py-4">
+            <span class="eyebrow text-ink-faint">{president.years}</span>
+            <span class="font-display text-lg font-semibold text-green">{president.name}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mt-12 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
+      Compiled from the division&rsquo;s New Member Book. If you can fill a gap or correct a name,
+      please write to <a
+        href={`mailto:${site.email}`}
+        class="text-oxblood underline underline-offset-4">{site.email}</a
+      >.
+    </p>
+  </div>
+</BaseLayout>

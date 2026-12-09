@@ -20,6 +20,7 @@ export const nav: NavLink[] = [
     href: '/about',
     children: [
       { label: 'Officers', href: '/officers' },
+      { label: 'Past Presidents', href: '/past-presidents' },
       { label: 'Division History', href: '/division-history' },
       { label: 'National History', href: '/national-history' },
       { label: 'Patrick Pearse', href: '/patrick-pearse' },
