@@ -2,9 +2,10 @@
 interface Props {
   limit?: number;
   showGrid?: boolean;
+  featured?: boolean;
 }
 
-const { limit = 0, showGrid = true } = Astro.props;
+const { limit = 0, showGrid = true, featured = false } = Astro.props;
 ---
 
 <section
@@ -12,6 +13,7 @@ const { limit = 0, showGrid = true } = Astro.props;
   data-events-calendar
   data-limit={limit}
   data-show-grid={showGrid ? 'true' : 'false'}
+  data-featured={featured ? 'true' : 'false'}
 >
   <div class:list={['grid gap-12', showGrid && 'lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]']}>
     {
@@ -53,6 +55,7 @@ const { limit = 0, showGrid = true } = Astro.props;
 
     <div>
       <p data-cal-status class="text-ink-faint">Loading the calendar&hellip;</p>
+      <div data-cal-feature class="mb-10 hidden"></div>
       <ol data-cal-list class="hidden"></ol>
       <p data-cal-updated class="eyebrow mt-8 hidden text-ink-faint"></p>
     </div>
@@ -60,6 +63,31 @@ const { limit = 0, showGrid = true } = Astro.props;
 </section>
 
 <style>
+  .events :global([data-kind]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .events :global([data-kind]::before) {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+  .events :global([data-kind='meeting']) {
+    color: var(--color-green);
+  }
+  .events :global([data-kind='music']) {
+    color: var(--color-gold);
+  }
+  .events :global([data-kind='closed']) {
+    color: var(--color-ink-faint);
+  }
+  .events :global([data-kind='event']) {
+    color: var(--color-oxblood);
+  }
+
   .events :global([data-cal-day]) {
     font-family: var(--font-body);
     font-size: 0.85rem;
@@ -147,6 +175,40 @@ const { limit = 0, showGrid = true } = Astro.props;
 
   const dayKey = (d: Date) => dayKeyFmt.format(d);
 
+  const weekdayLongFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'long' });
+
+  /** Meetings, music nights and closures each read differently; tagging gives the list texture. */
+  const KINDS = [
+    { test: /\bmeeting\b/i, label: 'Meeting', tone: 'meeting' },
+    { test: /closed|closure/i, label: 'Hall Closed', tone: 'closed' },
+    {
+      test: /music|traditional|session|night w\/|band|trad\b|ceili|céilí/i,
+      label: 'Music',
+      tone: 'music',
+    },
+  ];
+
+  function kindOf(event: CalendarEvent) {
+    return KINDS.find((k) => k.test.test(event.title)) ?? { label: 'Event', tone: 'event' };
+  }
+
+  /** Days apart in the hall's timezone, so "Tomorrow" doesn't drift with the viewer's clock. */
+  function daysAway(date: Date) {
+    const a = new Date(`${dayKey(date)}T00:00:00`);
+    const b = new Date(`${dayKey(new Date())}T00:00:00`);
+    return Math.round((a.getTime() - b.getTime()) / 86_400_000);
+  }
+
+  function relativeLabel(date: Date) {
+    const days = daysAway(date);
+    if (days < 0) return null;
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Tomorrow';
+    if (days < 7) return `This ${weekdayLongFmt.format(date)}`;
+    if (days < 14) return `Next ${weekdayLongFmt.format(date)}`;
+    return null;
+  }
+
   function formatTimeRange(event: CalendarEvent) {
     if (event.allDay) return 'All day';
     const start = timeFmt.format(new Date(event.start));
@@ -157,7 +219,9 @@ const { limit = 0, showGrid = true } = Astro.props;
   function init(root: HTMLElement) {
     const limit = Number(root.dataset.limit ?? 0);
     const showGrid = root.dataset.showGrid === 'true';
+    const useFeatured = root.dataset.featured === 'true';
     const statusEl = root.querySelector<HTMLElement>('[data-cal-status]')!;
+    const featureEl = root.querySelector<HTMLElement>('[data-cal-feature]')!;
     const listEl = root.querySelector<HTMLOListElement>('[data-cal-list]')!;
     const updatedEl = root.querySelector<HTMLElement>('[data-cal-updated]')!;
 
@@ -165,6 +229,51 @@ const { limit = 0, showGrid = true } = Astro.props;
     let byDay = new Map<string, CalendarEvent[]>();
     let cursor = new Date();
     let selectedDay: string | null = null;
+
+    function buildFeature(event: CalendarEvent) {
+      const date = new Date(event.start);
+      const kind = kindOf(event);
+      const relative = relativeLabel(date);
+
+      const card = document.createElement('article');
+      card.className =
+        'grain relative overflow-hidden border border-rule bg-green-deep px-7 py-8 text-paper sm:px-10 sm:py-10';
+
+      const location = event.location.split('\n')[0];
+      card.innerHTML = `
+        <img src="/img/aoh-crest.svg" alt="" aria-hidden="true"
+          class="pointer-events-none absolute -right-10 top-1/2 hidden h-72 w-72 -translate-y-1/2 opacity-[0.08] mix-blend-luminosity sm:block" />
+        <div class="relative grid items-start gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-12">
+          <div class="border-gold sm:border-l-2 sm:pl-6">
+            <p class="eyebrow text-gold">${monthShortFmt.format(date)}</p>
+            <p class="font-display text-6xl font-semibold leading-none text-paper sm:text-7xl">
+              ${dayNumFmt.format(date)}
+            </p>
+            <p class="eyebrow mt-2 text-paper/50">${relative ?? weekdayFmt.format(date)}</p>
+          </div>
+          <div>
+            <p class="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span class="eyebrow text-gold">Next up</span>
+              <span class="eyebrow text-paper/50">${kind.label}</span>
+            </p>
+            <h3 class="mt-4 font-display text-3xl font-semibold text-paper sm:text-4xl">
+              ${event.title || 'Event'}
+            </h3>
+            <p class="mt-3 text-paper/70">
+              ${[formatTimeRange(event), location].filter(Boolean).join('  ·  ')}
+            </p>
+            ${
+              event.description.trim()
+                ? `<p class="mt-4 max-w-lg leading-relaxed text-paper/70" data-feature-desc></p>`
+                : ''
+            }
+          </div>
+        </div>`;
+
+      const desc = card.querySelector('[data-feature-desc]');
+      if (desc) desc.textContent = event.description.trim();
+      return card;
+    }
 
     function renderList() {
       const todayKey = dayKey(new Date());
@@ -176,6 +285,7 @@ const { limit = 0, showGrid = true } = Astro.props;
 
       if (!shown.length) {
         listEl.classList.add('hidden');
+        featureEl.classList.add('hidden');
         statusEl.classList.remove('hidden');
         statusEl.textContent = selectedDay
           ? 'No events on this day.'
@@ -185,8 +295,19 @@ const { limit = 0, showGrid = true } = Astro.props;
 
       statusEl.classList.add('hidden');
       listEl.classList.remove('hidden');
+
+      const feature = useFeatured && !selectedDay ? shown[0] : null;
+      const rows = feature ? shown.slice(1) : shown;
+
+      if (feature) {
+        featureEl.replaceChildren(buildFeature(feature));
+        featureEl.classList.remove('hidden');
+      } else {
+        featureEl.classList.add('hidden');
+      }
+
       listEl.replaceChildren(
-        ...shown.map((event) => {
+        ...rows.map((event) => {
           const date = new Date(event.start);
           const li = document.createElement('li');
           li.className =
@@ -200,6 +321,15 @@ const { limit = 0, showGrid = true } = Astro.props;
             <span class="mt-1 block text-xs text-ink-faint">${weekdayFmt.format(date)}</span>`;
 
           const body = document.createElement('div');
+
+          const kind = kindOf(event);
+          const relative = relativeLabel(date);
+          const tags = document.createElement('p');
+          tags.className = 'mb-1 flex flex-wrap items-center gap-x-3 gap-y-1';
+          tags.innerHTML = `<span class="eyebrow" data-kind="${kind.tone}">${kind.label}</span>${
+            relative ? `<span class="eyebrow text-ink-faint">${relative}</span>` : ''
+          }`;
+
           const title = document.createElement('h3');
           title.className = 'font-display text-xl font-semibold text-ink';
           title.textContent = event.title || 'Event';
@@ -209,7 +339,7 @@ const { limit = 0, showGrid = true } = Astro.props;
           meta.textContent = [formatTimeRange(event), event.location.split('\n')[0]]
             .filter(Boolean)
             .join('  ·  ');
-          body.append(title, meta);
+          body.append(tags, title, meta);
 
           if (event.description.trim()) {
             const desc = document.createElement('p');

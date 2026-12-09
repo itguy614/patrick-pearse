@@ -1,15 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EventsCalendar from '../components/EventsCalendar.astro';
-import Figure from '../components/Figure.astro';
-import taraHall from '../assets/tara-hall-exterior.jpg';
 import { site } from '../data/site';
 
 const meetings = [
   {
     name: 'Business Meeting',
     when: 'First Thursday of each month',
-    who: 'Open to the public',
+    who: 'Members only',
   },
   {
     name: 'General Meeting',
@@ -90,7 +88,7 @@ const pillars = [
   </section>
 
   <section class="border-y border-rule bg-paper-raised">
-    <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1fr]">
+    <div class="mx-auto grid max-w-6xl items-start gap-x-16 gap-y-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_1fr]">
       <div>
         <p class="eyebrow text-oxblood">Our home</p>
         <h2 class="mt-4 font-display text-4xl font-semibold text-green">Tara Hall</h2>
@@ -103,13 +101,6 @@ const pillars = [
           <span class="eyebrow block text-ink-faint">Address</span>
           <span class="mt-1 block font-display text-xl text-ink">{site.address}</span>
         </a>
-
-        <Figure
-          src={taraHall}
-          alt="The brick exterior of Tara Hall at 274 Innis Avenue, with its painted sign and Irish tricolour."
-          width={1100}
-          class="mb-0 mt-10"
-        />
       </div>
 
       <dl class="divide-y divide-rule border-t border-rule">
@@ -141,6 +132,6 @@ const pillars = [
       </div>
       <a href="/events" class="eyebrow text-oxblood hover:underline">Full calendar &rarr;</a>
     </div>
-    <EventsCalendar limit={6} showGrid={false} />
+    <EventsCalendar limit={6} showGrid={false} featured />
   </section>
 </BaseLayout>
