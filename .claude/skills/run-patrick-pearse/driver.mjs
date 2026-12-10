@@ -315,6 +315,21 @@ async function checkLinks(base) {
   return bad;
 }
 
+const TAP_JS = `(() => {
+  const small = [];
+  for (const el of document.querySelectorAll('a, button, summary, input[type=submit]')) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    if (r.height < 32) {
+      small.push({
+        text: (el.textContent || el.value || '').trim().slice(0, 32),
+        h: Math.round(r.height),
+      });
+    }
+  }
+  return small.slice(0, 10);
+})()`;
+
 /* ------------------------------------------------------------------ main -- */
 
 const [cmd, ...args] = process.argv.slice(2);
@@ -380,6 +395,43 @@ switch (cmd) {
           log(`  ${route} @${width}: scrollWidth=${r.scrollWidth} vw=${r.vw}`);
           for (const b of r.bad) log(`    overflows to ${b.right}: ${b.tag}.${b.cls}`);
         }
+      } finally {
+        chrome.close();
+      }
+    });
+    break;
+  }
+
+  case 'mobile': {
+    const width = Number(process.env.WIDTH ?? 390);
+    const routes = args.length ? args : ROUTES;
+    await withServer(async (base) => {
+      const chrome = await Chrome.launch();
+      try {
+        for (const route of routes) {
+          await chrome.goto(base + route, { width, height: 844 });
+          const file = path.join(
+            SHOTS,
+            'mobile',
+            (route.replace(/\W+/g, '_') || 'home') + `_${width}.png`,
+          );
+          await chrome.screenshot(file);
+          const over = await chrome.eval(OVERFLOW_JS);
+          const taps = await chrome.eval(TAP_JS);
+          const notes = [];
+          if (over.bad.length)
+            notes.push(`OVERFLOW ${over.scrollWidth}>${over.vw}: ` + over.bad[0].cls.slice(0, 40));
+          if (taps.length) notes.push(`${taps.length} tap targets <32px high`);
+          log(`  ${route.padEnd(24)} ${notes.length ? notes.join(' | ') : 'ok'}`);
+        }
+
+        // The nav is a <details>; capture it open as well.
+        await chrome.goto(base + '/', { width, height: 844 });
+        await chrome.eval(`document.querySelector('header details > summary').click(); 1`);
+        await sleep(600);
+        const menu = path.join(SHOTS, 'mobile', `menu_open_${width}.png`);
+        await chrome.screenshot(menu);
+        log(`  menu open -> ${path.relative(ROOT, menu)}`);
       } finally {
         chrome.close();
       }

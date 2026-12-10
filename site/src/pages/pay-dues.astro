@@ -95,9 +95,9 @@ const schedule = [
       <dl class="mt-8">
         {
           schedule.map((row) => (
-            <div class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-6 border-b border-rule py-4">
+            <div class="grid grid-cols-1 items-baseline gap-x-6 gap-y-1 border-b border-rule py-4 sm:grid-cols-[auto_minmax(0,1fr)]">
               <dt class="font-display text-lg font-semibold text-green">{row.member}</dt>
-              <dd class="text-right text-ink-soft">{row.rate}</dd>
+              <dd class="text-ink-soft sm:text-right">{row.rate}</dd>
             </div>
           ))
         }
