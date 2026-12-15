@@ -5,18 +5,26 @@ import Figure from '../components/Figure.astro';
 import taraHall from '../assets/tara-hall-exterior.jpg';
 import { site } from '../data/site';
 
+// `item` is the PayPal item_name and must not change — the treasurer's records
+// key on it. `heading` is what the member reads, and names every class of
+// member entitled to the rate, since retired and veteran members pay the same
+// $30 as the over-65 rate but had no button that mentioned them.
 const tiers = [
   {
     item: 'General Membership',
+    heading: 'General Membership',
     amount: '42.00',
     dues: '$40.00 annual dues',
     fee: '$2.00 PayPal processing fee',
+    note: null,
   },
   {
     item: 'Student or Over 65 Membership',
+    heading: 'Student, Retired, Over 65 or Veteran',
     amount: '32.00',
     dues: '$30.00 annual dues',
     fee: '$2.00 PayPal processing fee',
+    note: 'Retired, over-65, student and U.S. military veteran members all pay this rate. Veterans also receive the AOH veteran pin.',
   },
 ];
 
@@ -67,14 +75,16 @@ const schedule = [
               value="Return to Central Ohio Ancient Order of Hibernians"
             />
 
-            <h2 class="font-display text-2xl font-semibold text-green">{tier.item}</h2>
+            <h2 class="font-display text-2xl font-semibold text-green">{tier.heading}</h2>
             <p class="mt-5 font-display text-5xl font-semibold text-ink">
               ${tier.amount}
             </p>
-            <ul class="mt-5 flex flex-1 flex-col gap-1 text-sm text-ink-soft">
+            <ul class="mt-5 flex flex-col gap-1 text-sm text-ink-soft">
               <li>{tier.dues}</li>
               <li>{tier.fee}</li>
             </ul>
+            {tier.note && <p class="mt-4 flex-1 text-sm text-ink-soft">{tier.note}</p>}
+            {!tier.note && <div class="flex-1" />}
             <button
               type="submit"
               class="eyebrow mt-8 bg-green px-6 py-4 text-paper transition-colors hover:bg-oxblood"

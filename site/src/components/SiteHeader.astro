@@ -26,10 +26,12 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
         nav.map((item) =>
           item.children ? (
             <div class="group relative flex items-stretch">
-              <button
-                type="button"
-                aria-expanded="false"
-                aria-haspopup="true"
+              {/* A real link, not a button: clicking it goes somewhere instead of
+                  doing nothing on a trackpad, and there is no aria-expanded to
+                  go stale — the panel opens on hover and on focus, and focusing
+                  this link is what reveals it for keyboard users. */}
+              <a
+                href={url(item.href)}
                 class:list={[
                   'eyebrow flex items-center gap-1.5 whitespace-nowrap border-b-2 px-4 transition-colors',
                   item.children.some((c) => isActive(c.href))
@@ -41,7 +43,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
                 <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true" fill="none">
                   <path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.5" />
                 </svg>
-              </button>
+              </a>
               <div class="invisible absolute left-0 top-full w-60 translate-y-1 border border-rule bg-paper-raised opacity-0 shadow-[0_18px_40px_-20px_rgba(6,26,19,0.5)] transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                 {item.children.map((child) => (
                   <a

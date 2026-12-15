@@ -9,10 +9,15 @@
   --color-nav: #fdfbf5;
   --color-ink: #16211b;
   --color-ink-soft: #4b574f;
-  --color-ink-faint: #7d8880;
+  /* Darkened from #7d8880, which was 3.15:1 on cream and failed WCAG AA for
+     the small-caps labels it carries across the roster pages. Now 4.77:1. */
+  --color-ink-faint: #5f6b62;
   --color-green: #0e3b2c;
   --color-green-deep: #061a13;
   --color-gold: #b4883c;
+  /* Gold passes on deep green (5.6:1) but is only 2.75:1 on cream — below even
+     the large-text floor. This darker gold is for text on light surfaces. */
+  --color-gold-ink: #876222;
   --color-oxblood: #7b2d26;
   --color-rule: #cfc5ad;
 

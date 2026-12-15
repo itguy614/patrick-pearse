@@ -1,4 +1,6 @@
 ---
+import { url } from '../lib/url';
+
 interface Props {
   eyebrow?: string;
   title: string;
@@ -9,13 +11,26 @@ interface Props {
 const { eyebrow, title, byline, lede } = Astro.props;
 ---
 
-<header class="grain border-b border-rule bg-paper-raised">
-  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-    {eyebrow && <p class="eyebrow text-oxblood">{eyebrow}</p>}
-    <h1 class="mt-4 max-w-4xl font-display text-4xl font-semibold text-green sm:text-6xl">
+{/*
+  Inner pages previously opened on the same pale band as the body, so the dark
+  masthead on the homepage was the only tonal moment on the site and the
+  identity stopped at the front door. This carries it through: the same deep
+  green, gold eyebrow and crest watermark as the hero, kept shallower so it
+  reads as a masthead rather than competing with the hero.
+*/}
+<header class="grain relative overflow-hidden border-b-4 border-gold bg-green-deep text-paper">
+  <div
+    class="pointer-events-none absolute -right-24 top-1/2 hidden h-[26rem] w-[26rem] -translate-y-1/2 opacity-[0.07] mix-blend-luminosity md:block"
+  >
+    <img src={url('/img/aoh-crest.svg')} alt="" class="h-full w-full object-contain" />
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    {eyebrow && <p class="eyebrow text-gold">{eyebrow}</p>}
+    <h1 class="mt-4 max-w-4xl font-display text-4xl font-semibold text-paper sm:text-5xl">
       {title}
     </h1>
-    {byline && <p class="eyebrow mt-6 text-ink-faint">{byline}</p>}
-    {lede && <p class="mt-6 max-w-2xl text-xl leading-relaxed text-ink-soft">{lede}</p>}
+    {byline && <p class="eyebrow mt-6 text-paper/60">{byline}</p>}
+    {lede && <p class="mt-6 max-w-2xl text-xl leading-relaxed text-paper/75">{lede}</p>}
   </div>
 </header>
