@@ -310,11 +310,14 @@ const { limit = 0, showGrid = true, featured = false, paged = false } = Astro.pr
       // its own surface and a gold edge, rather than another identical row.
       if (isNext) {
         li.classList.add(
+          'border',
+          'border-rule',
           'border-l-4',
           'border-l-gold',
           'bg-paper-raised',
           'py-6',
           'pl-4',
+          'pr-5',
           'shadow-[0_10px_24px_-18px_rgba(6,26,19,0.5)]',
         );
       }
@@ -391,7 +394,10 @@ const { limit = 0, showGrid = true, featured = false, paged = false } = Astro.pr
           out.at(-1)?.classList.remove('border-b');
           out.push(buildMonthHeading(m));
         }
-        out.push(buildRow(event, event === next));
+        const row = buildRow(event, event === next);
+        // Its own top border closes the row above, which would otherwise double.
+        if (event === next) out.at(-1)?.classList.remove('border-b');
+        out.push(row);
       }
       return out;
     }
