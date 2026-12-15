@@ -165,24 +165,35 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
     hour: 'numeric',
     minute: '2-digit',
   });
-  const dayNumFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, day: 'numeric' });
-  const weekdayFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short' });
   const monthLongFmt = new Intl.DateTimeFormat('en-US', {
     timeZone: TZ,
     month: 'long',
     year: 'numeric',
   });
-  const monthShortFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short' });
-  const fullDateFmt = new Intl.DateTimeFormat('en-US', {
-    timeZone: TZ,
+
+  const dayKey = (d: Date) => dayKeyFmt.format(d);
+
+  // Day-level formatters read a key as UTC midnight, so the rendered day never
+  // shifts with the viewer's clock. All-day events arrive as a plain date.
+  const U = { timeZone: 'UTC' } as const;
+  const monthShortDay = new Intl.DateTimeFormat('en-US', { ...U, month: 'short' });
+  const dayNumDay = new Intl.DateTimeFormat('en-US', { ...U, day: 'numeric' });
+  const weekdayDay = new Intl.DateTimeFormat('en-US', { ...U, weekday: 'short' });
+  const weekdayLongDay = new Intl.DateTimeFormat('en-US', { ...U, weekday: 'long' });
+  const fullDateDay = new Intl.DateTimeFormat('en-US', {
+    ...U,
     weekday: 'long',
     month: 'long',
     day: 'numeric',
   });
 
-  const dayKey = (d: Date) => dayKeyFmt.format(d);
+  const keyAsDate = (key: string) => new Date(`${key}T00:00:00Z`);
 
-  const weekdayLongFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'long' });
+  /** Calendar day an event belongs to. All-day values are already a date. */
+  const eventDayKey = (event: CalendarEvent) =>
+    event.allDay ? event.start.slice(0, 10) : dayKey(new Date(event.start));
+  const eventEndKey = (event: CalendarEvent) =>
+    event.allDay ? event.end.slice(0, 10) : dayKey(new Date(event.end));
 
   /** Meetings, music nights and closures each read differently; tagging gives the list texture. */
   const KINDS = [
@@ -199,20 +210,20 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
     return KINDS.find((k) => k.test.test(event.title)) ?? { label: 'Event', tone: 'event' };
   }
 
-  /** Days apart in the hall's timezone, so "Tomorrow" doesn't drift with the viewer's clock. */
-  function daysAway(date: Date) {
-    const a = new Date(`${dayKey(date)}T00:00:00`);
-    const b = new Date(`${dayKey(new Date())}T00:00:00`);
-    return Math.round((a.getTime() - b.getTime()) / 86_400_000);
+  /** Days apart measured in whole calendar days, relative to the hall's today. */
+  function daysAway(key: string) {
+    return Math.round(
+      (keyAsDate(key).getTime() - keyAsDate(dayKey(new Date())).getTime()) / 86_400_000,
+    );
   }
 
-  function relativeLabel(date: Date) {
-    const days = daysAway(date);
+  function relativeLabel(key: string) {
+    const days = daysAway(key);
     if (days < 0) return null;
     if (days === 0) return 'Today';
     if (days === 1) return 'Tomorrow';
-    if (days < 7) return `This ${weekdayLongFmt.format(date)}`;
-    if (days < 14) return `Next ${weekdayLongFmt.format(date)}`;
+    if (days < 7) return `This ${weekdayLongDay.format(keyAsDate(key))}`;
+    if (days < 14) return `Next ${weekdayLongDay.format(keyAsDate(key))}`;
     return null;
   }
 
@@ -238,9 +249,10 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
     let selectedDay: string | null = null;
 
     function buildFeature(event: CalendarEvent) {
-      const date = new Date(event.start);
+      const key = eventDayKey(event);
+      const day = keyAsDate(key);
       const kind = kindOf(event);
-      const relative = relativeLabel(date);
+      const relative = relativeLabel(key);
 
       const card = document.createElement('article');
       card.className =
@@ -252,11 +264,11 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
           class="pointer-events-none absolute -right-10 top-1/2 hidden h-72 w-72 -translate-y-1/2 opacity-[0.08] mix-blend-luminosity sm:block" />
         <div class="relative grid items-start gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-12">
           <div class="border-gold sm:border-l-2 sm:pl-6">
-            <p class="eyebrow text-gold">${monthShortFmt.format(date)}</p>
+            <p class="eyebrow text-gold">${monthShortDay.format(day)}</p>
             <p class="font-display text-6xl font-semibold leading-none text-paper sm:text-7xl">
-              ${dayNumFmt.format(date)}
+              ${dayNumDay.format(day)}
             </p>
-            <p class="eyebrow mt-2 text-paper/50">${relative ?? weekdayFmt.format(date)}</p>
+            <p class="eyebrow mt-2 text-paper/50">${relative ?? weekdayDay.format(day)}</p>
           </div>
           <div>
             <p class="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -286,7 +298,7 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
       const todayKey = dayKey(new Date());
       let shown = selectedDay
         ? (byDay.get(selectedDay) ?? [])
-        : events.filter((e) => dayKey(new Date(e.end)) >= todayKey);
+        : events.filter((e) => eventEndKey(e) >= todayKey);
 
       if (limit > 0 && !selectedDay) shown = shown.slice(0, limit);
 
@@ -315,7 +327,8 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
 
       listEl.replaceChildren(
         ...rows.map((event) => {
-          const date = new Date(event.start);
+          const key = eventDayKey(event);
+          const day = keyAsDate(key);
           const li = document.createElement('li');
           li.className =
             'group grid grid-cols-[3.75rem_minmax(0,1fr)] gap-5 border-b border-rule py-5 first:border-t';
@@ -323,14 +336,14 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
           const stamp = document.createElement('div');
           stamp.className = 'text-center';
           stamp.innerHTML = `
-            <span class="eyebrow block text-oxblood">${monthShortFmt.format(date)}</span>
-            <span class="block font-display text-3xl font-semibold leading-none text-green">${dayNumFmt.format(date)}</span>
-            <span class="mt-1 block text-xs text-ink-faint">${weekdayFmt.format(date)}</span>`;
+            <span class="eyebrow block text-oxblood">${monthShortDay.format(day)}</span>
+            <span class="block font-display text-3xl font-semibold leading-none text-green">${dayNumDay.format(day)}</span>
+            <span class="mt-1 block text-xs text-ink-faint">${weekdayDay.format(day)}</span>`;
 
           const body = document.createElement('div');
 
           const kind = kindOf(event);
-          const relative = relativeLabel(date);
+          const relative = relativeLabel(key);
           const tags = document.createElement('p');
           tags.className = 'mb-1 flex flex-wrap items-center gap-x-3 gap-y-1';
           tags.innerHTML = `<span class="eyebrow" data-kind="${kind.tone}">${kind.label}</span>${
@@ -390,7 +403,7 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
             const el = document.createElement('span');
             el.className = 'eyebrow text-ink-faint';
             el.textContent = d;
-            el.setAttribute('aria-label', weekdayFmt.format(new Date(2024, 8, 1 + i)));
+            el.setAttribute('aria-label', weekdayDay.format(new Date(Date.UTC(2024, 8, 1 + i))));
             return el;
           }),
         );
@@ -419,7 +432,7 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
           cell.setAttribute('data-has-events', '');
           cell.setAttribute(
             'aria-label',
-            `${fullDateFmt.format(date)} — ${dayEvents.length} event${dayEvents.length > 1 ? 's' : ''}`,
+            `${fullDateDay.format(keyAsDate(key))} — ${dayEvents.length} event${dayEvents.length > 1 ? 's' : ''}`,
           );
           cell.addEventListener('click', () => {
             selectedDay = selectedDay === key ? null : key;
@@ -446,7 +459,7 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
         events = data.events;
         byDay = new Map();
         for (const event of events) {
-          const key = dayKey(new Date(event.start));
+          const key = eventDayKey(event);
           byDay.set(key, [...(byDay.get(key) ?? []), event]);
         }
 

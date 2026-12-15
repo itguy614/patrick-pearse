@@ -12,7 +12,18 @@ export type CalendarEvent = {
 
 const MS_PER_DAY = 86_400_000;
 
-function toIso(time: ICAL.Time): string {
+/**
+ * An all-day event is a calendar date, not an instant. Running it through
+ * toJSDate().toISOString() bakes in the BUILD MACHINE's timezone: on a UTC
+ * runner "Closed for Christmas" became 2026-12-25T00:00:00Z, which is the 24th
+ * once rendered in Eastern time. All-day events therefore emit a plain
+ * YYYY-MM-DD that no timezone can shift.
+ */
+function toIso(time: ICAL.Time, allDay: boolean): string {
+  if (allDay) {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${time.year}-${pad(time.month)}-${pad(time.day)}`;
+  }
   return time.toJSDate().toISOString();
 }
 
@@ -39,8 +50,8 @@ function expand(component: ICAL.Component, rangeStart: Date, rangeEnd: Date): Ca
       if (event.endDate.toJSDate() < rangeStart || event.startDate.toJSDate() > rangeEnd) continue;
       occurrences.push({
         ...base,
-        start: toIso(event.startDate),
-        end: toIso(event.endDate),
+        start: toIso(event.startDate, base.allDay),
+        end: toIso(event.endDate, base.allDay),
       });
       continue;
     }
@@ -61,8 +72,8 @@ function expand(component: ICAL.Component, rangeStart: Date, rangeEnd: Date): Ca
         description: detail.item.description ?? base.description,
         location: detail.item.location ?? base.location,
         allDay: base.allDay,
-        start: toIso(detail.startDate),
-        end: toIso(detail.endDate),
+        start: toIso(detail.startDate, base.allDay),
+        end: toIso(detail.endDate, base.allDay),
       });
     }
   }
