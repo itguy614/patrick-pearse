@@ -4,6 +4,9 @@
   --color-paper: #f2ede1;
   --color-paper-raised: #fbf8f0;
   --color-paper-sunk: #e7dfcd;
+  /* The navbar's own plane: lighter than every page surface, used nowhere else,
+     so the bar always reads as floating above the content it overlaps. */
+  --color-nav: #fdfbf5;
   --color-ink: #16211b;
   --color-ink-soft: #4b574f;
   --color-ink-faint: #7d8880;
