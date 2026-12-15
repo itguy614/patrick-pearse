@@ -386,6 +386,9 @@ const { limit = 0, showGrid = true, featured = false, paged = false } = Astro.pr
         const m = eventDayKey(event).slice(0, 7);
         if (m !== month) {
           month = m;
+          // The month heading closes the previous month, so the row above it
+          // does not also need a rule.
+          out.at(-1)?.classList.remove('border-b');
           out.push(buildMonthHeading(m));
         }
         out.push(buildRow(event, event === next));
