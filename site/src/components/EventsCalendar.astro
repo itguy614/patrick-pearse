@@ -4,9 +4,11 @@ interface Props {
   limit?: number;
   showGrid?: boolean;
   featured?: boolean;
+  /** Group by month and show a two-month window, stepped by the grid arrows. */
+  paged?: boolean;
 }
 
-const { limit = 0, showGrid = true, featured = false } = Astro.props;
+const { limit = 0, showGrid = true, featured = false, paged = false } = Astro.props;
 ---
 
 <section
@@ -15,11 +17,12 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
   data-limit={limit}
   data-show-grid={showGrid ? 'true' : 'false'}
   data-featured={featured ? 'true' : 'false'}
+  data-paged={paged ? 'true' : 'false'}
 >
   <div class:list={['grid gap-12', showGrid && 'lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]']}>
     {
       showGrid && (
-        <div class="lg:sticky lg:top-24 lg:self-start">
+        <div class="lg:sticky lg:top-28 lg:self-start">
           <div class="border border-rule bg-paper-raised p-5">
             <div class="flex items-center justify-between gap-2">
               <button
@@ -57,7 +60,9 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
     <div>
       <p data-cal-status class="text-ink-faint">Loading the calendar&hellip;</p>
       <div data-cal-feature class="mb-10 hidden"></div>
+      <p data-cal-range class="eyebrow mb-6 hidden text-ink-faint"></p>
       <ol data-cal-list class="hidden"></ol>
+      <div data-cal-expand class="mt-8 hidden"></div>
       <p data-cal-updated class="eyebrow mt-8 hidden text-ink-faint"></p>
     </div>
   </div>
@@ -165,11 +170,6 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
     hour: 'numeric',
     minute: '2-digit',
   });
-  const monthLongFmt = new Intl.DateTimeFormat('en-US', {
-    timeZone: TZ,
-    month: 'long',
-    year: 'numeric',
-  });
 
   const dayKey = (d: Date) => dayKeyFmt.format(d);
 
@@ -180,6 +180,7 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
   const dayNumDay = new Intl.DateTimeFormat('en-US', { ...U, day: 'numeric' });
   const weekdayDay = new Intl.DateTimeFormat('en-US', { ...U, weekday: 'short' });
   const weekdayLongDay = new Intl.DateTimeFormat('en-US', { ...U, weekday: 'long' });
+  const monthLongDay = new Intl.DateTimeFormat('en-US', { ...U, month: 'long', year: 'numeric' });
   const fullDateDay = new Intl.DateTimeFormat('en-US', {
     ...U,
     weekday: 'long',
@@ -241,6 +242,10 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
     const statusEl = root.querySelector<HTMLElement>('[data-cal-status]')!;
     const featureEl = root.querySelector<HTMLElement>('[data-cal-feature]')!;
     const listEl = root.querySelector<HTMLOListElement>('[data-cal-list]')!;
+    const rangeEl = root.querySelector<HTMLElement>('[data-cal-range]')!;
+    const expandEl = root.querySelector<HTMLElement>('[data-cal-expand]')!;
+    const usePaged = root.dataset.paged === 'true';
+    let showAll = false;
     const updatedEl = root.querySelector<HTMLElement>('[data-cal-updated]')!;
 
     let events: CalendarEvent[] = [];
@@ -294,13 +299,151 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
       return card;
     }
 
+    function buildRow(event: CalendarEvent, isNext = false) {
+      const key = eventDayKey(event);
+      const day = keyAsDate(key);
+      const li = document.createElement('li');
+      li.className =
+        'group grid grid-cols-[3.75rem_minmax(0,1fr)] gap-5 border-b border-rule py-5';
+      if (key < dayKey(new Date())) li.classList.add('opacity-55');
+      // The one row a member is most likely to want: lifted off the list with
+      // its own surface and a gold edge, rather than another identical row.
+      if (isNext) {
+        li.classList.add(
+          'border-l-4',
+          'border-l-gold',
+          'bg-paper-raised',
+          'py-6',
+          'pl-4',
+          'shadow-[0_10px_24px_-18px_rgba(6,26,19,0.5)]',
+        );
+      }
+
+      const stamp = document.createElement('div');
+      stamp.className = 'text-center';
+      stamp.innerHTML = `
+        <span class="eyebrow block text-oxblood">${monthShortDay.format(day)}</span>
+        <span class="block font-display text-3xl font-semibold leading-none text-green">${dayNumDay.format(day)}</span>
+        <span class="mt-1 block text-xs text-ink-faint">${weekdayDay.format(day)}</span>`;
+
+      const body = document.createElement('div');
+      const kind = kindOf(event);
+      const relative = relativeLabel(key);
+      const tags = document.createElement('p');
+      tags.className = 'mb-1 flex flex-wrap items-center gap-x-3 gap-y-1';
+      tags.innerHTML = `${
+        isNext ? '<span class="eyebrow text-gold-ink">Next up</span>' : ''
+      }<span class="eyebrow" data-kind="${kind.tone}">${kind.label}</span>${
+        relative ? `<span class="eyebrow text-ink-faint">${relative}</span>` : ''
+      }`;
+
+      const title = document.createElement('h3');
+      title.className = isNext
+        ? 'font-display text-2xl font-semibold text-green'
+        : 'font-display text-xl font-semibold text-ink';
+      title.textContent = event.title || 'Event';
+
+      const meta = document.createElement('p');
+      meta.className = 'mt-1 text-sm text-ink-soft';
+      meta.textContent = [formatTimeRange(event), event.location.split('\n')[0]]
+        .filter(Boolean)
+        .join('  ·  ');
+      body.append(tags, title, meta);
+
+      if (event.description.trim()) {
+        const desc = document.createElement('p');
+        desc.className = 'mt-2 text-sm leading-relaxed text-ink-soft';
+        desc.textContent = event.description.trim();
+        body.append(desc);
+      }
+
+      li.append(stamp, body);
+      return li;
+    }
+
+    /** A month heading, so a long schedule stays scannable. */
+    function buildMonthHeading(monthKey: string) {
+      const li = document.createElement('li');
+      li.className = 'pb-2 pt-10 first:pt-0';
+      li.innerHTML = `<h2 class="eyebrow border-b-2 border-green pb-2 text-green">${
+        monthLongDay.format(keyAsDate(`${monthKey}-01`))
+      }</h2>`;
+      return li;
+    }
+
+    /** The first event that has not finished — what "next up" means here. */
+    function nextUpcoming(list: CalendarEvent[]) {
+      const todayKey = dayKey(new Date());
+      return list.find((e) => eventEndKey(e) >= todayKey) ?? null;
+    }
+
+    function renderRows(list: CalendarEvent[], grouped: boolean, markNext: boolean) {
+      const next = markNext ? nextUpcoming(list) : null;
+      if (!grouped) return list.map((e) => buildRow(e, e === next));
+      const out: HTMLElement[] = [];
+      let month = '';
+      for (const event of list) {
+        const m = eventDayKey(event).slice(0, 7);
+        if (m !== month) {
+          month = m;
+          out.push(buildMonthHeading(m));
+        }
+        out.push(buildRow(event, event === next));
+      }
+      return out;
+    }
+
+    const monthKeyOf = (d: Date) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const addMonths = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth() + n, 1);
+
+    function buildExpandToggle() {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className =
+        'eyebrow border border-rule px-5 py-3 text-oxblood transition-colors hover:bg-paper-sunk';
+      btn.textContent = showAll ? '↑ Show two months at a time' : '↓ Show full schedule';
+      btn.addEventListener('click', () => {
+        showAll = !showAll;
+        render();
+      });
+      return btn;
+    }
+
     function renderList() {
       const todayKey = dayKey(new Date());
-      let shown = selectedDay
-        ? (byDay.get(selectedDay) ?? [])
-        : events.filter((e) => eventEndKey(e) >= todayKey);
+      const grouped = usePaged && !selectedDay;
+
+      let shown: CalendarEvent[];
+      if (selectedDay) {
+        shown = byDay.get(selectedDay) ?? [];
+      } else if (usePaged && !showAll) {
+        // Two months at a time, stepped by the same arrows that move the grid,
+        // so there is one control rather than two doing the same job.
+        const from = monthKeyOf(cursor);
+        const to = monthKeyOf(addMonths(cursor, 1));
+        shown = events.filter((e) => {
+          const m = eventDayKey(e).slice(0, 7);
+          return m === from || m === to;
+        });
+      } else {
+        shown = events.filter((e) => eventEndKey(e) >= todayKey);
+      }
 
       if (limit > 0 && !selectedDay) shown = shown.slice(0, limit);
+
+      // Range caption and the expand control only belong to the paged view.
+      if (grouped) {
+        const from = monthLongDay.format(keyAsDate(`${monthKeyOf(cursor)}-01`));
+        const to = monthLongDay.format(keyAsDate(`${monthKeyOf(addMonths(cursor, 1))}-01`));
+        rangeEl.textContent = showAll ? 'Full schedule' : `Showing ${from} – ${to}`;
+        rangeEl.classList.remove('hidden');
+        expandEl.classList.remove('hidden');
+        expandEl.replaceChildren(buildExpandToggle());
+      } else {
+        rangeEl.classList.add('hidden');
+        expandEl.classList.add('hidden');
+      }
 
       if (!shown.length) {
         listEl.classList.add('hidden');
@@ -308,14 +451,17 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
         statusEl.classList.remove('hidden');
         statusEl.textContent = selectedDay
           ? 'No events on this day.'
-          : 'No upcoming events are posted right now. Check back soon.';
+          : usePaged && !showAll
+            ? 'Nothing scheduled in these two months.'
+            : 'No upcoming events are posted right now. Check back soon.';
         return;
       }
 
       statusEl.classList.add('hidden');
       listEl.classList.remove('hidden');
 
-      const feature = useFeatured && !selectedDay ? shown[0] : null;
+      // The lead card is for the homepage glance, not the full schedule.
+      const feature = useFeatured && !selectedDay && !usePaged ? shown[0] : null;
       const rows = feature ? shown.slice(1) : shown;
 
       if (feature) {
@@ -325,53 +471,7 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
         featureEl.classList.add('hidden');
       }
 
-      listEl.replaceChildren(
-        ...rows.map((event) => {
-          const key = eventDayKey(event);
-          const day = keyAsDate(key);
-          const li = document.createElement('li');
-          li.className =
-            'group grid grid-cols-[3.75rem_minmax(0,1fr)] gap-5 border-b border-rule py-5 first:border-t';
-
-          const stamp = document.createElement('div');
-          stamp.className = 'text-center';
-          stamp.innerHTML = `
-            <span class="eyebrow block text-oxblood">${monthShortDay.format(day)}</span>
-            <span class="block font-display text-3xl font-semibold leading-none text-green">${dayNumDay.format(day)}</span>
-            <span class="mt-1 block text-xs text-ink-faint">${weekdayDay.format(day)}</span>`;
-
-          const body = document.createElement('div');
-
-          const kind = kindOf(event);
-          const relative = relativeLabel(key);
-          const tags = document.createElement('p');
-          tags.className = 'mb-1 flex flex-wrap items-center gap-x-3 gap-y-1';
-          tags.innerHTML = `<span class="eyebrow" data-kind="${kind.tone}">${kind.label}</span>${
-            relative ? `<span class="eyebrow text-ink-faint">${relative}</span>` : ''
-          }`;
-
-          const title = document.createElement('h3');
-          title.className = 'font-display text-xl font-semibold text-ink';
-          title.textContent = event.title || 'Event';
-
-          const meta = document.createElement('p');
-          meta.className = 'mt-1 text-sm text-ink-soft';
-          meta.textContent = [formatTimeRange(event), event.location.split('\n')[0]]
-            .filter(Boolean)
-            .join('  ·  ');
-          body.append(tags, title, meta);
-
-          if (event.description.trim()) {
-            const desc = document.createElement('p');
-            desc.className = 'mt-2 text-sm leading-relaxed text-ink-soft';
-            desc.textContent = event.description.trim();
-            body.append(desc);
-          }
-
-          li.append(stamp, body);
-          return li;
-        }),
-      );
+      listEl.replaceChildren(...renderRows(rows, grouped, !selectedDay && !feature));
 
       if (selectedDay) {
         const clear = document.createElement('li');
@@ -395,7 +495,7 @@ const { limit = 0, showGrid = true, featured = false } = Astro.props;
       const gridEl = root.querySelector<HTMLElement>('[data-cal-grid]')!;
       const weekdaysEl = root.querySelector<HTMLElement>('[data-cal-weekdays]')!;
 
-      monthEl.textContent = monthLongFmt.format(cursor);
+      monthEl.textContent = monthLongDay.format(keyAsDate(`${monthKeyOf(cursor)}-01`));
 
       if (!weekdaysEl.childElementCount) {
         weekdaysEl.replaceChildren(
