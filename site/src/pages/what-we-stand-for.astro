@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
@@ -66,14 +67,14 @@ const purposes = [
           glad to hear from you.
         </p>
         <a
-          href={site.joinUrl}
+          href={url(site.joinUrl)}
           class="eyebrow mt-8 block bg-green px-6 py-4 text-center text-paper transition-colors hover:bg-oxblood"
         >
           Join the AOH
         </a>
         <p class="mt-6 border-t border-rule pt-6 text-sm text-ink-soft">
           Read more about <a
-            href="/committees"
+            href={url('/committees')}
             class="text-oxblood underline underline-offset-4">the committees and charities</a
           > that carry this out.
         </p>

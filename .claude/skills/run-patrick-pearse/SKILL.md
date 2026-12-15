@@ -91,9 +91,18 @@ for a specific port, `SHOT_DIR=` to redirect screenshots.
 ## Build and typecheck
 
 ```bash
-cd site && npm run build     # static pages + one Netlify SSR function
-cd site && npx astro check   # types across .astro and .ts
+cd site && npm run build        # Netlify production: root base, live SSR endpoint
+cd site && npm run build:pages  # GitHub Pages staging: /patrick-pearse base, prerendered calendar
+cd site && npx astro check      # types across .astro and .ts
 ```
+
+Two deploy targets, switched by `DEPLOY_TARGET=pages`:
+
+| | `master` → Netlify | `develop` → GitHub Pages |
+|---|---|---|
+| URL | patrickpearse.com | wolfienet.com/patrick-pearse/ |
+| `base` | `/` | `/patrick-pearse` |
+| `/api/events.json` | on demand, always live | prerendered at build, refreshed every 6h by a scheduled workflow |
 
 `astro check` needs `@astrojs/check` and `typescript`, already in devDependencies.
 
@@ -143,6 +152,12 @@ it with `cd site && npx astro dev stop`.
   not a layout bug — use a tall viewport instead if it matters.
 - **Images are lazy-loaded.** Screenshot without scrolling first and the photos
   come out blank. The driver scrolls to the bottom and back before capturing.
+- **Internal links must go through `url()`.** The Pages build sets
+  `base: '/patrick-pearse'`, and Astro does NOT rewrite hand-written links —
+  only imported assets. A raw `href="/officers"` silently 404s on staging while
+  working fine locally. Use `url()` from `src/lib/url.ts` for every internal
+  path, including `src="/img/..."`. Client-side scripts cannot call it; build
+  the path from `import.meta.env.BASE_URL` instead, as EventsCalendar does.
 - **Avoid Tailwind `space-y-*` here.** It produced no margin at all in this
   project; song verses ran together as one block. Use `flex flex-col gap-*`.
 

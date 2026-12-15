@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
@@ -112,7 +113,7 @@ const groups = [
 
     <p class="mt-14 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
       Dates for this year are posted on the <a
-        href="/events"
+        href={url('/events')}
         class="text-oxblood underline underline-offset-4">calendar</a
       >. The Friday music nights are open to all &mdash; come to {site.hall} and introduce
       yourself.

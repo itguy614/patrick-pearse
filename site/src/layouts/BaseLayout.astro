@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import '@fontsource-variable/fraunces';
 import '@fontsource/spectral/400.css';
 import '@fontsource/spectral/600.css';
@@ -23,7 +24,7 @@ const fullTitle = `${title} — ${site.division}, ${site.region} AOH`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/img/aoh-crest.svg" type="image/svg+xml" />
+    <link rel="icon" href={url('/img/aoh-crest.svg')} type="image/svg+xml" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />

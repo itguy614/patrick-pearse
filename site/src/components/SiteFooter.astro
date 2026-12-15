@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { nav, site } from '../data/site';
 
 const year = new Date().getFullYear();
@@ -19,7 +20,7 @@ const columns = [
 <footer class="grain mt-28 border-t-4 border-gold bg-green-deep text-paper/70">
   <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
-      <img src="/img/aoh-crest.svg" alt="" width="280" height="300" class="h-20 w-auto" />
+      <img src={url('/img/aoh-crest.svg')} alt="" width="280" height="300" class="h-20 w-auto" />
       <p class="mt-5 font-display text-xl text-paper">{site.division}</p>
       <p class="eyebrow mt-1 text-gold">{site.region}</p>
       <address class="mt-5 not-italic leading-relaxed">
@@ -38,7 +39,7 @@ const columns = [
           <ul class="mt-4 flex flex-col gap-2">
             {col.links.map((link) => (
               <li>
-                <a href={link.href} class="inline-block py-1 transition-colors hover:text-paper">
+                <a href={url(link.href)} class="inline-block py-1 transition-colors hover:text-paper">
                   {link.label}
                 </a>
               </li>

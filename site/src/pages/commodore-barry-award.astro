@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Figure from '../components/Figure.astro';
@@ -72,7 +73,7 @@ const recipients = [
     </ol>
 
     <p class="mt-12 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
-      Read about <a href="/commodore-barry" class="text-oxblood underline underline-offset-4"
+      Read about <a href={url('/commodore-barry')} class="text-oxblood underline underline-offset-4"
         >Commodore John Barry</a
       >, for whom the award is named. Compiled from the division&rsquo;s New Member Book &mdash; if
       you can fill a gap or correct a name, please write to <a

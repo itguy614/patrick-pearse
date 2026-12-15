@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
@@ -27,7 +28,7 @@ import { site } from '../data/site';
         </p>
         <p class="mt-6 leading-relaxed text-ink-soft">
           Before applying, read <a
-            href="/what-we-stand-for"
+            href={url('/what-we-stand-for')}
             class="text-oxblood underline underline-offset-4">what the Order stands for</a
           > &mdash; the nine purposes every division is held to.
         </p>
@@ -61,7 +62,7 @@ import { site } from '../data/site';
 
     <p class="mt-16 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
       Annual dues and the rates for retired, student, veteran and clergy members are listed on the <a
-        href="/pay-dues"
+        href={url('/pay-dues')}
         class="text-oxblood underline underline-offset-4">dues page</a
       >.
     </p>

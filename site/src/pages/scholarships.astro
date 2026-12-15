@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ExternalLink from '../components/ExternalLink.astro';
@@ -81,7 +82,7 @@ const awards = [
         </p>
         <p class="mt-4 text-sm text-ink-soft">
           Not a member yet? <a
-            href="/join"
+            href={url('/join')}
             class="text-oxblood underline underline-offset-4">Join the AOH</a
           >.
         </p>

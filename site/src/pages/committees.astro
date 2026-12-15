@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ExternalLink from '../components/ExternalLink.astro';
@@ -173,7 +174,7 @@ const charities = [
                   <p class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                     {committee.local && (
                       <a
-                        href={committee.local.href}
+                        href={url(committee.local.href)}
                         class="text-oxblood underline decoration-oxblood/35 underline-offset-4 hover:decoration-oxblood"
                       >
                         {committee.local.label}
@@ -193,7 +194,7 @@ const charities = [
       </div>
       <p class="mt-6 text-sm text-ink-faint">
         Committee chairs are listed with the <a
-          href="/officers"
+          href={url('/officers')}
           class="text-oxblood underline underline-offset-4">division officers</a
         >.
       </p>

@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 ---
@@ -86,7 +87,7 @@ import PageHeader from '../components/PageHeader.astro';
       dedicated at the United States Naval Academy in Annapolis, MD.
     </p>
     <p>
-      The division presents the <a href="/commodore-barry-award">Commodore Barry Award</a> each year
+      The division presents the <a href={url('/commodore-barry-award')}>Commodore Barry Award</a> each year
       in his name.
     </p>
   </div>

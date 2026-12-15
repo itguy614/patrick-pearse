@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { nav, site } from '../data/site';
 
 const path = Astro.url.pathname;
@@ -7,9 +8,9 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
 
 <header class="sticky top-0 z-50 border-b border-rule/70 bg-paper/90 backdrop-blur-sm">
   <div class="mx-auto flex max-w-6xl items-stretch gap-6 px-5 sm:px-8">
-    <a href="/" class="flex items-center gap-5 py-4">
+    <a href={url('/')} class="flex items-center gap-5 py-4">
       <img
-        src="/img/aoh-lockup-nav.svg"
+        src={url('/img/aoh-lockup-nav.svg')}
         alt="Ancient Order of Hibernians — Irish, Catholic, American"
         width="2401.13"
         height="615"
@@ -41,7 +42,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
               <div class="invisible absolute left-0 top-full w-60 translate-y-1 border border-rule bg-paper-raised opacity-0 shadow-[0_18px_40px_-20px_rgba(6,26,19,0.5)] transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                 {item.children.map((child) => (
                   <a
-                    href={child.href}
+                    href={url(child.href)}
                     class:list={[
                       'block border-b border-rule/50 px-4 py-2.5 text-[0.9rem] transition-colors last:border-0 hover:bg-paper-sunk',
                       isActive(child.href) ? 'text-oxblood' : 'text-ink-soft hover:text-green',
@@ -54,7 +55,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
             </div>
           ) : (
             <a
-              href={item.href}
+              href={url(item.href)}
               class:list={[
                 'eyebrow flex items-center whitespace-nowrap border-b-2 px-4 transition-colors',
                 isActive(item.href)
@@ -68,7 +69,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
         )
       }
       <a
-        href={site.joinUrl}
+        href={url(site.joinUrl)}
         class="eyebrow my-auto ml-5 flex items-center bg-green px-6 py-3.5 text-paper transition-colors hover:bg-oxblood"
       >
         Join
@@ -92,13 +93,13 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
                 <>
                   <span class="eyebrow block py-1 text-ink-faint">{item.label}</span>
                   {item.children.map((child) => (
-                    <a href={child.href} class="block py-2.5 pl-4 text-ink-soft">
+                    <a href={url(child.href)} class="block py-2.5 pl-4 text-ink-soft">
                       {child.label}
                     </a>
                   ))}
                 </>
               ) : (
-                <a href={item.href} class="eyebrow block py-2.5 text-green">
+                <a href={url(item.href)} class="eyebrow block py-2.5 text-green">
                   {item.label}
                 </a>
               )}
@@ -106,7 +107,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
           ))
         }
         <a
-          href={site.joinUrl}
+          href={url(site.joinUrl)}
           class="eyebrow mt-4 block bg-green px-5 py-3 text-center text-paper">Join the AOH</a
         >
       </div>

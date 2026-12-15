@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EventsCalendar from '../components/EventsCalendar.astro';
 import { site } from '../data/site';
@@ -47,7 +48,7 @@ const pillars = [
     <div
       class="pointer-events-none absolute -right-20 top-1/2 hidden h-[40rem] w-[40rem] -translate-y-1/2 opacity-[0.07] mix-blend-luminosity md:block"
     >
-      <img src="/img/aoh-crest.svg" alt="" class="h-full w-full object-contain" />
+      <img src={url('/img/aoh-crest.svg')} alt="" class="h-full w-full object-contain" />
     </div>
 
     <div class="relative mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
@@ -62,7 +63,7 @@ const pillars = [
       </p>
       <div class="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
         <a
-          href={site.joinUrl}
+          href={url(site.joinUrl)}
           class="eyebrow bg-gold px-7 py-4 text-green-deep transition-colors hover:bg-paper"
         >
           Join the AOH
@@ -83,7 +84,7 @@ const pillars = [
   <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8">
     <div class="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-6">
       <p class="eyebrow text-oxblood">From the Preamble to the AOH National Constitution</p>
-      <a href="/what-we-stand-for" class="eyebrow text-oxblood hover:underline">
+      <a href={url('/what-we-stand-for')} class="eyebrow text-oxblood hover:underline">
         All nine purposes &rarr;
       </a>
     </div>
@@ -131,7 +132,7 @@ const pillars = [
           ))
         }
         <div class="py-5">
-          <a href={site.handbookUrl} class="eyebrow text-oxblood hover:underline">
+          <a href={url(site.handbookUrl)} class="eyebrow text-oxblood hover:underline">
             Download the New Member Book (PDF)
           </a>
         </div>
@@ -147,7 +148,7 @@ const pillars = [
           What&rsquo;s happening at Tara Hall
         </h2>
       </div>
-      <a href="/events" class="eyebrow text-oxblood hover:underline">Full calendar &rarr;</a>
+      <a href={url('/events')} class="eyebrow text-oxblood hover:underline">Full calendar &rarr;</a>
     </div>
     <EventsCalendar limit={6} showGrid={false} featured />
   </section>
