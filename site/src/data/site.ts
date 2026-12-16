@@ -14,6 +14,13 @@ export const site = {
   handbookUrl: '/member-handbook.pdf',
 } as const;
 
+/**
+ * Shown on the right of the standing head. Set `text` to announce something —
+ * a cancellation, dues season, a one-off closure — and it takes precedence
+ * over the automatic next-event line. Set to null to fall back to that.
+ */
+export const announcement: { text: string; href?: string } | null = null;
+
 export type NavLink = { label: string; href: string; children?: NavLink[]; external?: boolean };
 
 export const nav: NavLink[] = [

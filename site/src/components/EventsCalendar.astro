@@ -142,33 +142,24 @@ const { limit = 0, showGrid = true, paged = false } = Astro.props;
   // Client code cannot call the frontmatter url() helper, so build the base here.
   const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
   // Live on Netlify, prerendered to the same path on GitHub Pages.
-  const EVENTS_URL = `${BASE}/api/events.json`;
+  const EVENTS_URL = eventsUrl(import.meta.env.BASE_URL);
   const CREST_URL = `${BASE}/img/aoh-crest.svg`;
 
-  type CalendarEvent = {
-    uid: string;
-    title: string;
-    description: string;
-    location: string;
-    start: string;
-    end: string;
-    allDay: boolean;
-  };
-
-  const TZ = 'America/New_York';
-  const dayKeyFmt = new Intl.DateTimeFormat('en-CA', {
-    timeZone: TZ,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  });
+  import {
+    type CalendarEvent,
+    TZ,
+    dayKey,
+    keyAsDate,
+    eventDayKey,
+    eventEndKey,
+    nextUpcoming,
+    eventsUrl,
+  } from '../lib/calendar';
   const timeFmt = new Intl.DateTimeFormat('en-US', {
     timeZone: TZ,
     hour: 'numeric',
     minute: '2-digit',
   });
-
-  const dayKey = (d: Date) => dayKeyFmt.format(d);
 
   // Day-level formatters read a key as UTC midnight, so the rendered day never
   // shifts with the viewer's clock. All-day events arrive as a plain date.
@@ -185,13 +176,6 @@ const { limit = 0, showGrid = true, paged = false } = Astro.props;
     day: 'numeric',
   });
 
-  const keyAsDate = (key: string) => new Date(`${key}T00:00:00Z`);
-
-  /** Calendar day an event belongs to. All-day values are already a date. */
-  const eventDayKey = (event: CalendarEvent) =>
-    event.allDay ? event.start.slice(0, 10) : dayKey(new Date(event.start));
-  const eventEndKey = (event: CalendarEvent) =>
-    event.allDay ? event.end.slice(0, 10) : dayKey(new Date(event.end));
 
   /** Meetings, music nights and closures each read differently; tagging gives the list texture. */
   const KINDS = [
@@ -321,12 +305,6 @@ const { limit = 0, showGrid = true, paged = false } = Astro.props;
         monthLongDay.format(keyAsDate(`${monthKey}-01`))
       }</h2>`;
       return li;
-    }
-
-    /** The first event that has not finished — what "next up" means here. */
-    function nextUpcoming(list: CalendarEvent[]) {
-      const todayKey = dayKey(new Date());
-      return list.find((e) => eventEndKey(e) >= todayKey) ?? null;
     }
 
     function renderRows(list: CalendarEvent[], grouped: boolean, markNext: boolean) {

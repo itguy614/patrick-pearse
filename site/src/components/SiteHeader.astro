@@ -1,6 +1,6 @@
 ---
 import { url } from '../lib/url';
-import { nav, site } from '../data/site';
+import { announcement, nav, site } from '../data/site';
 
 // Compare against base-aware paths, and only on a segment boundary. Previously
 // this tested the raw href with startsWith, so on the staged build — served
@@ -30,9 +30,28 @@ const isActive = (href: string) => {
     <p class="eyebrow text-ink-soft">
       {site.division}<span class="hidden sm:inline"> &middot; {site.region}</span>
     </p>
-    <a href={`tel:${site.phone.replace(/[^0-9]/g, '')}`} class="eyebrow hidden text-ink-soft transition-colors hover:text-green sm:block">
-      {site.phone}
-    </a>
+    {
+      announcement ? (
+        announcement.href ? (
+          <a
+            href={url(announcement.href)}
+            class="eyebrow hidden text-oxblood transition-colors hover:text-green sm:block"
+          >
+            {announcement.text}
+          </a>
+        ) : (
+          <p class="eyebrow hidden text-oxblood sm:block">{announcement.text}</p>
+        )
+      ) : (
+        /* Filled from the calendar feed; stays empty if there is nothing on. */
+        <a
+          data-next-event
+          href={url('/events')}
+          class="eyebrow hidden text-ink-soft transition-colors hover:text-green sm:block"
+          hidden
+        />
+      )
+    }
   </div>
 </div>
 
@@ -151,6 +170,31 @@ const isActive = (href: string) => {
 </header>
 
 <script>
+  import { eventDayKey, eventsUrl, keyAsDate, nextUpcoming } from '../lib/calendar';
+
+  // The standing head advertises what is on next, unless an announcement has
+  // been set in site.ts, in which case the slot is not rendered at all.
+  const slot = document.querySelector<HTMLAnchorElement>('[data-next-event]');
+  if (slot) {
+    const dayFmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'UTC',
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
+    fetch(eventsUrl(import.meta.env.BASE_URL))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const next = data && nextUpcoming(data.events ?? []);
+        if (!next) return;
+        slot.textContent = `Next: ${next.title} · ${dayFmt.format(keyAsDate(eventDayKey(next)))}`;
+        slot.hidden = false;
+      })
+      .catch(() => {
+        /* a quiet standing head beats a broken one */
+      });
+  }
+
   // The bar only needs to cast a shadow once content is passing beneath it.
   const header = document.querySelector<HTMLElement>('[data-site-header]');
   if (header) {
