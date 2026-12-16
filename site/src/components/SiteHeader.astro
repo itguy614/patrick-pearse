@@ -2,9 +2,39 @@
 import { url } from '../lib/url';
 import { nav, site } from '../data/site';
 
-const path = Astro.url.pathname;
-const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+// Compare against base-aware paths, and only on a segment boundary. Previously
+// this tested the raw href with startsWith, so on the staged build — served
+// from /patrick-pearse — every URL began with the href of the Patrick Pearse
+// biography page and About was marked active on every page of the site.
+const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
+const path = trim(Astro.url.pathname);
+const root = trim(url('/'));
+
+const isActive = (href: string) => {
+  const target = trim(url(href));
+  if (target === root) return path === root;
+  return path === target || path.startsWith(`${target}/`);
+};
 ---
+
+{/*
+  A standing head above the nav. The division name appeared in exactly one
+  visible place on the site — the footer — so on an inner page there was
+  nothing to say which of the Order's many divisions this is. Deliberately
+  outside the sticky header, so it scrolls away and the bar stays compact.
+*/}
+<div class="border-b border-rule/60 bg-paper-sunk">
+  <div
+    class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 sm:px-8"
+  >
+    <p class="eyebrow text-ink-soft">
+      {site.division}<span class="hidden sm:inline"> &middot; {site.region}</span>
+    </p>
+    <a href={`tel:${site.phone.replace(/[^0-9]/g, '')}`} class="eyebrow hidden text-ink-soft transition-colors hover:text-green sm:block">
+      {site.phone}
+    </a>
+  </div>
+</div>
 
 <header
   data-site-header
