@@ -88,6 +88,11 @@ widens the document:
 Set `KEEP_SERVER=1` to leave the dev server up after a command, `PORT=` to ask
 for a specific port, `SHOT_DIR=` to redirect screenshots.
 
+**Use `KEEP_SERVER=1` by default here.** `astro dev` daemonises per project, so
+there is only ever one server: stopping the driver's server stops the one the
+developer is watching in a browser. Check `npx astro dev status` from `site/`
+before assuming none is running.
+
 ## Build and typecheck
 
 ```bash
