@@ -7,8 +7,20 @@ import taraHall from '../assets/tara-hall-exterior.jpg';
 import taraHallInside from '../assets/tara-hall-interior.jpg';
 import { site } from '../data/site';
 
-// Drawn from the division's New Member Book, which carries the fullest account.
-// The building's own history before 2008 is not recorded in any source we hold.
+// Narrative from the division's New Member Book. The building's own history
+// comes from the Franklin County Auditor: the property card (built 1918, brick,
+// two storeys) and parcel sheet 010-027276-00, filed in source/.
+const owners = [
+  { when: '1920', who: 'W. H. Koester' },
+  { when: '1926', who: 'Andy Markus' },
+  { when: '1944', who: 'Anna Markus', note: 'life estate' },
+  { when: '1958', who: 'Julia Markus et al' },
+  { when: '1960', who: 'Adrian Chuck Co.' },
+  { when: '1962', who: 'Gilbert M. & Oletta M. Gibbs' },
+  { when: '1971', who: 'Joseph D. Karam & David Dolin' },
+  { when: '1973', who: 'Louise J. Norris' },
+  { when: '1979', who: 'Clifford Boling Jr.' },
+];
 ---
 
 <BaseLayout
@@ -100,11 +112,45 @@ import { site } from '../data/site';
       the <a href={url('/division-history')}>division history</a>.
     </p>
 
-    <h2>A gap in the record</h2>
+    <h2>The building before the division</h2>
     <p>
-      We know the building went up in 1918, but what it was for the ninety years before the
-      division took it on &mdash; who built it, and what it housed &mdash; is not recorded in any
-      history we hold. If you know, the division would be glad to hear from you.
+      The Franklin County Auditor records the building as put up in <strong>1918</strong>: brick,
+      two storeys, some 3,200 square feet above grade, on a full basement, with two living units
+      and nine rooms. It is carried now under a charitable exemption.
+    </p>
+    <p>
+      The county&rsquo;s historic parcel sheet for 010-027276-00 gives the owners before the
+      division, back as far as the assessment lists run. The Markus family held it for
+      thirty-four years.
+    </p>
+
+    <dl class="not-prose my-10 border-t border-rule">
+      {
+        owners.map((owner) => (
+          <div class="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-6 border-b border-rule py-3">
+            <dt class="eyebrow pt-1 text-ink-faint">{owner.when}</dt>
+            <dd class="text-ink">
+              {owner.who}
+              {owner.note && <span class="text-ink-faint"> &middot; {owner.note}</span>}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <p>
+      One thing does not reconcile. Those same sheets show land value only through the early
+      1920s, with a building first assessed in <strong>August 1927</strong> and recorded the
+      following year as a frame dwelling with a garage &mdash; which sits oddly beside a brick
+      building of 1918. The property card is numbered 1 and counts two living units, so the
+      parcel has carried more than one structure; the frame building of 1927 may be the one that
+      stands south of the hall today as Pearse&rsquo;s Cottage, or the lots may have been
+      combined later. The assessment lists only begin in April 1920, so they cannot speak to 1918
+      directly.
+    </p>
+    <p>
+      If you know what stood here, or what the building was used for before 2008, the division
+      would be glad to hear from you.
     </p>
   </div>
 </BaseLayout>
