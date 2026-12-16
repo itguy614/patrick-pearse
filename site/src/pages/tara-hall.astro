@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Figure from '../components/Figure.astro';
+import { url } from '../lib/url';
+import taraHall from '../assets/tara-hall-exterior.jpg';
+import taraHallInside from '../assets/tara-hall-interior.jpg';
+import { site } from '../data/site';
+
+// Drawn from the division's New Member Book, which carries the fullest account.
+// The building's own history before 2008 is not recorded in any source we hold.
+---
+
+<BaseLayout
+  title="Tara Hall"
+  description="The story of Tara Hall — the Patrick H. Pearse Division's home on Innis Avenue, from St. Patrick's Social Hall in 1988 through the years without a hall to the building the division bought and rebuilt itself."
+>
+  <PageHeader
+    eyebrow="Our home"
+    title="Tara Hall"
+    lede="A hall taken in, a hall lost, nine years without one, and a building on Innis Avenue the division bought and rebuilt by hand."
+  />
+
+  <div class="mx-auto max-w-2xl px-5 py-16 sm:px-8 prose-page">
+    <p>
+      In 1988 the division settled into St. Patrick&rsquo;s Social Hall and christened it <strong
+        >Tara Hall</strong
+      >, after the Hill of Tara in County Meath, the ancient coronation
+      site of the kings of Ireland. It was the division&rsquo;s first permanent home, and it worked:
+      by 1997 the Patrick Pearse Division had reached three hundred members, the largest in the
+      State of Ohio.
+    </p>
+
+    <h2>The years without a hall</h2>
+    <p>
+      It did not last. In April 1999, faced with the loss of its adopted home, the division was
+      forced to leave St. Patrick&rsquo;s Social Hall and seek other quarters.
+    </p>
+    <blockquote>A period of homelessness and legal battles followed.</blockquote>
+    <p>
+      That period ran for the better part of four years. In early February 2003 the legal matters
+      were resolved and the division turned back to the ordinary work of the Order &mdash; much
+      like the mythical phoenix, as the division&rsquo;s own history puts it, reestablishing itself
+      as an active and vital force in the Columbus Irish Catholic community.
+    </p>
+    <p>
+      Still without a hall, the division relied on the kindness of others, returning to its roots as
+      a &ldquo;noble band of tinkers.&rdquo; In the spirit of ethnic cooperation, the Germania
+      Society of Columbus offered its hall in German Village, and the division met there from 2007
+      until 2009.
+    </p>
+
+    <h2>The new Tara Hall</h2>
+    <p>
+      On <strong>15 October 2008</strong> the division bought its own building at 274 East Innis
+      Avenue, in the south end of Columbus, and christened it Tara Hall in turn. The property was
+      formally blessed by Rev. George Schlegel of Columbus, and the first division meeting was held
+      there on <strong>12 March 2009</strong> &mdash; nearly ten years after the doors of the old
+      hall closed behind them.
+    </p>
+
+    <Figure
+      src={taraHall}
+      alt="The brick exterior of Tara Hall at 274 Innis Avenue, with its painted sign and the Irish tricolour."
+      caption="Tara Hall, 274 E. Innis Ave., Columbus."
+      width={1100}
+    />
+
+    <Figure
+      src={taraHallInside}
+      alt="Members of the division gathered inside Tara Hall, with the bar behind them and a painting of St. Patrick on the wall."
+      caption="The hall in use — members gathered inside, December 2024."
+      width={1400}
+    />
+
+    <p>
+      Members donated their own time and skills to remodel and upgrade the building, and the
+      division has since bought two adjacent properties, widening its footprint on the south side.
+      The Ladies Ancient Order of Hibernians meets in the building to the south, which carries its
+      own name: <strong>Pearse&rsquo;s Cottage</strong>.
+    </p>
+    <p>
+      The hall has served as a center of social outreach since 1988 and remains the division&rsquo;s
+      home: business and general meetings, Friday music nights, and most of what appears on the <a
+        href={url('/events')}>calendar</a
+      >.
+    </p>
+
+    <h2>Finding us</h2>
+    <p>
+      <a href={site.mapUrl}>{site.address}</a><br />
+      {site.phone} &middot; <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+    <p>
+      For the division&rsquo;s wider story, from the first Columbus division of 1876 onward, see
+      the <a href={url('/division-history')}>division history</a>.
+    </p>
+
+    <h2>A gap in the record</h2>
+    <p>
+      What the building was before the division bought it is not recorded in any history we hold
+      &mdash; not its age, its builder, nor what it housed. If you know, the division would be glad
+      to hear from you.
+    </p>
+  </div>
+</BaseLayout>

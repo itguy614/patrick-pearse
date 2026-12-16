@@ -30,6 +30,7 @@ export const nav: NavLink[] = [
     children: [
       { label: 'What We Stand For', href: '/what-we-stand-for' },
       { label: 'Officers', href: '/officers' },
+      { label: 'Tara Hall', href: '/tara-hall' },
       { label: 'Division History', href: '/division-history' },
       { label: 'National History', href: '/national-history' },
       { label: 'Patrick Pearse', href: '/patrick-pearse' },
