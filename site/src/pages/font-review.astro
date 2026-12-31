@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// A specimen sheet for choosing the display face. Unlinked and noindexed —
+// delete this page once the decision is made.
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/petrona';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/eb-garamond';
+// Libre Caslon Display ships a single 400 cut — it is a display-only face.
+import '@fontsource/libre-caslon-display/400.css';
+
+type Specimen = {
+  name: string;
+  stack: string;
+  note: string;
+  /** Set only where we deliberately want the broken behaviour shown. */
+  variation?: string;
+  /** Faces without a bold cut are shown at the weight they actually have. */
+  weight?: number;
+  tag?: 'current' | 'fix';
+};
+
+const specimens: Specimen[] = [
+  {
+    name: 'Fraunces — as the site renders it now',
+    stack: "'Fraunces Variable', Georgia, serif",
+    variation: "'SOFT' 0, 'WONK' 0",
+    note: "Naming any axis in font-variation-settings resets the ones you don't name. SOFT and WONK are already Fraunces's defaults, so this line changes nothing it mentions — but it drops the optical-size axis back to 14, meaning every heading is drawn with letterforms meant for body text.",
+    tag: 'current',
+  },
+  {
+    name: 'Fraunces — optical sizing restored',
+    stack: "'Fraunces Variable', Georgia, serif",
+    note: 'The same typeface with that one line deleted. The browser now matches the optical size to the size actually being rendered, which is how Fraunces is meant to work. Compare the hero line against the specimen above.',
+    tag: 'fix',
+  },
+  {
+    name: 'Newsreader',
+    stack: "'Newsreader Variable', Georgia, serif",
+    note: 'Editorial, drawn for screen reading, with a little of the same warmth. The closest in temperament to Fraunces without the quirk.',
+  },
+  {
+    name: 'Petrona',
+    stack: "'Petrona Variable', Georgia, serif",
+    note: 'Soft, slightly idiosyncratic, warm — the nearest relative to Fraunces here. Calmer at display sizes.',
+  },
+  {
+    name: 'Libre Caslon Display',
+    stack: "'Libre Caslon Display', Georgia, serif",
+    note: 'Caslon is the type of English and Irish printing houses for three centuries — the most genuinely letterpress option, and the most period-appropriate to 1916. It ships one weight only, shown here at 400; everything else is at 600.',
+    weight: 400,
+  },
+  {
+    name: 'EB Garamond',
+    stack: "'EB Garamond Variable', Georgia, serif",
+    note: 'Old-style, quiet, bookish. Less dramatic at large sizes; very comfortable at small ones.',
+  },
+  {
+    name: 'Source Serif 4',
+    stack: "'Source Serif 4 Variable', Georgia, serif",
+    note: 'Sturdy and neutral. The safe choice — least character, fewest surprises at any size.',
+  },
+];
+---
+
+<BaseLayout
+  title="Display face review"
+  description="Specimen sheet for choosing the site's display typeface."
+  noindex
+>
+  <div class="mx-auto max-w-5xl px-5 py-14 sm:px-8">
+    <p class="eyebrow text-oxblood">Internal — not linked from the site</p>
+    <h1 class="mt-4 font-display text-4xl font-semibold text-green sm:text-5xl">
+      Display face review
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+      Each specimen below is set at the sizes the site actually uses, with the site's own copy.
+      Body text stays Spectral throughout — only the display face changes. The first two are the
+      same typeface: one as it renders today, one with the optical-size bug removed.
+    </p>
+
+    <div class="mt-16 flex flex-col gap-20">
+      {
+        specimens.map((s, i) => (
+          <section
+            class="specimen border-t-2 border-green pt-6"
+            style={`--face: ${s.stack}; --var: ${s.variation ?? 'normal'}; --wt: ${s.weight ?? 600};`}
+          >
+            <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+              <h2 class="font-display text-xl font-semibold text-green">
+                {String(i + 1).padStart(2, '0')} · {s.name}
+              </h2>
+              {s.tag === 'current' && (
+                <span class="eyebrow text-oxblood">what you are seeing now</span>
+              )}
+              {s.tag === 'fix' && <span class="eyebrow text-gold-ink">the one-line fix</span>}
+            </header>
+            <p class="mt-3 max-w-3xl text-ink-soft">{s.note}</p>
+
+            <div class="mt-8 flex flex-col gap-7 border-l-2 border-rule pl-6">
+              <p class="face eyebrow text-oxblood">From the Preamble to the AOH Constitution</p>
+
+              <p class="face hero text-green">Proud Irish-Americans</p>
+
+              <p class="face title text-green">Division Officers</p>
+
+              <p class="face section text-green">What's happening at Tara Hall</p>
+
+              <p class="face card text-ink">Birthday Night w/ The Hooligans</p>
+
+              <p class="max-w-2xl leading-relaxed text-ink-soft">
+                Sláinte! Céad míle fáilte! We are an Irish Catholic cultural organization dedicated
+                to a united Ireland, the memory of St. Patrick and Patrick Pearse, and to Irish
+                music, culture and heritage. <span class="text-ink-faint">(Spectral, unchanged)</span>
+              </p>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Every specimen renders at the real sizes the site uses. */
+  .specimen .face {
+    font-family: var(--face);
+    font-variation-settings: var(--var);
+    font-weight: var(--wt);
+    letter-spacing: -0.02em;
+  }
+  .specimen .hero {
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    line-height: 0.95;
+  }
+  .specimen .title {
+    font-size: 3rem;
+    line-height: 1.05;
+  }
+  .specimen .section {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+  .specimen .card {
+    font-size: 1.25rem;
+  }
+  /* The eyebrow is where the bug shows worst: display letterforms at 0.7rem. */
+  .specimen .eyebrow.face {
+    letter-spacing: 0.22em;
+  }
+</style>
