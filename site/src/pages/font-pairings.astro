@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Pairings judged in layout rather than as specimens. Unlinked and noindexed —
+// delete once the decision is made.
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/eb-garamond';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/600.css';
+import '@fontsource/libre-caslon-display/400.css';
+import '@fontsource/libre-caslon-text/400.css';
+import '@fontsource/libre-caslon-text/400-italic.css';
+import '@fontsource/libre-caslon-text/700.css';
+
+type Pairing = {
+  id: string;
+  name: string;
+  note: string;
+  head: string;
+  body: string;
+  /** Heading weight the face actually has. */
+  headWeight: number;
+  /** Bumped where the body face runs small on screen. */
+  bodySize: string;
+};
+
+const pairings: Pairing[] = [
+  {
+    id: 'proposed',
+    name: 'Caslon Display + EB Garamond',
+    note: 'As proposed. Headings have no bold available, so they are set at 400 — hierarchy rests on size alone. Body is bumped to 1.15rem because Garamond runs small.',
+    head: "'Libre Caslon Display', Georgia, serif",
+    body: "'EB Garamond Variable', Georgia, serif",
+    headWeight: 400,
+    bodySize: '1.15rem',
+  },
+  {
+    id: 'text-spectral',
+    name: 'Caslon Text + Spectral',
+    note: 'The same period character, but the text cut of Caslon, which has a bold. Body stays the screen-drawn face the site already uses.',
+    head: "'Libre Caslon Text', Georgia, serif",
+    body: "'Spectral', Georgia, serif",
+    headWeight: 700,
+    bodySize: '1.0625rem',
+  },
+  {
+    id: 'caslon-only',
+    name: 'Caslon Text throughout',
+    note: 'One family for everything. The most straightforwardly letterpress of these, and the quietest.',
+    head: "'Libre Caslon Text', Georgia, serif",
+    body: "'Libre Caslon Text', Georgia, serif",
+    headWeight: 700,
+    bodySize: '1.0625rem',
+  },
+  {
+    id: 'garamond-spectral',
+    name: 'EB Garamond + Spectral',
+    note: 'Garamond where it is strongest — large — with a body face built for screens.',
+    head: "'EB Garamond Variable', Georgia, serif",
+    body: "'Spectral', Georgia, serif",
+    headWeight: 600,
+    bodySize: '1.0625rem',
+  },
+  {
+    id: 'current',
+    name: 'Fraunces (fixed) + Spectral',
+    note: 'What the site would look like with the optical-size bug removed and nothing else changed.',
+    head: "'Fraunces Variable', Georgia, serif",
+    body: "'Spectral', Georgia, serif",
+    headWeight: 600,
+    bodySize: '1.0625rem',
+  },
+];
+
+const officers = [
+  ['President', 'John Homan'],
+  ['Vice President', "Dan O'Connor"],
+  ['Treasurer', 'Mike Cosgrove'],
+  ['Recording Secretary', 'Kurt Wolf'],
+];
+---
+
+<BaseLayout
+  title="Pairing review"
+  description="Heading and body pairings applied to a real page."
+  noindex
+>
+  <div data-pairings>
+    <div class="sticky top-[96px] z-40 border-b border-rule bg-nav/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-5 py-3 sm:px-8">
+        <span class="eyebrow mr-2 text-ink-faint">Pairing</span>
+        {
+          pairings.map((p, i) => (
+            <button
+              type="button"
+              data-pair={p.id}
+              data-head={p.head}
+              data-body={p.body}
+              data-weight={String(p.headWeight)}
+              data-size={p.bodySize}
+              data-note={p.note}
+              data-name={p.name}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class="eyebrow border border-rule px-3 py-2 text-ink-soft transition-colors hover:bg-paper-sunk aria-pressed:border-green aria-pressed:bg-green aria-pressed:text-paper"
+            >
+              {p.name}
+            </button>
+          ))
+        }
+      </div>
+      <p class="mx-auto max-w-6xl px-5 pb-3 text-sm text-ink-soft sm:px-8" data-note></p>
+    </div>
+
+    <div class="sample">
+      {/* Hero */}
+      <section class="grain border-b border-rule bg-green-deep px-5 py-20 text-paper sm:px-8">
+        <div class="mx-auto max-w-6xl">
+          <p class="eyebrow text-gold">Patrick H. Pearse Division &nbsp;·&nbsp; Est. 1876</p>
+          <h1 class="head mt-6 max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95]">
+            Proud Irish-Americans of Central Ohio
+          </h1>
+          <p class="body mt-8 max-w-xl leading-relaxed text-paper/75">
+            Sláinte! Céad míle fáilte! We are an Irish Catholic cultural organization dedicated to
+            a united Ireland, the memory of St. Patrick and Patrick Pearse, and to Irish music,
+            culture and heritage.
+          </p>
+        </div>
+      </section>
+
+      {/* Page masthead */}
+      <section class="grain border-b-4 border-gold bg-green-deep px-5 py-14 text-paper sm:px-8">
+        <div class="mx-auto max-w-6xl">
+          <p class="eyebrow text-gold">2026 Roster</p>
+          <h2 class="head mt-4 text-4xl sm:text-5xl">Division Officers</h2>
+        </div>
+      </section>
+
+      {/* Roster — where the small-caps labels live */}
+      <section class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+        <ul class="grid gap-x-12 border-t border-rule sm:grid-cols-2">
+          {
+            officers.map(([office, name]) => (
+              <li class="grid grid-cols-1 items-baseline gap-x-6 gap-y-1 border-b border-rule py-4 sm:grid-cols-[auto_minmax(0,1fr)]">
+                <span class="eyebrow text-ink-faint">{office}</span>
+                <span class="head text-lg text-green sm:text-right">{name}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      {/* Prose — the real test of a body face */}
+      <section class="border-y border-rule bg-paper-raised px-5 py-14 sm:px-8">
+        <div class="mx-auto max-w-2xl">
+          <h3 class="head text-3xl text-green">The years without a hall</h3>
+          <p class="body mt-5 leading-relaxed text-ink-soft">
+            In 1988 the division settled into St. Patrick's Social Hall and christened it Tara
+            Hall, after the Hill of Tara in County Meath, the ancient coronation site of the kings
+            of Ireland. It was the division's first permanent home, and it worked: by 1997 the
+            Patrick Pearse Division had reached three hundred members, the largest in the State of
+            Ohio.
+          </p>
+          <p class="body mt-4 leading-relaxed text-ink-soft">
+            It did not last. In April 1999, faced with the loss of its adopted home, the division
+            was forced to leave St. Patrick's Social Hall and seek other quarters. A period of
+            homelessness and legal battles followed, running the better part of four years.
+          </p>
+        </div>
+      </section>
+
+      {/* Event row — mixed sizes together */}
+      <section class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+        <h3 class="head text-4xl text-green">What's happening at Tara Hall</h3>
+        <div class="mt-8 grid grid-cols-[3.75rem_minmax(0,1fr)] gap-5 border-y border-rule py-5">
+          <div class="text-center">
+            <span class="eyebrow block text-oxblood">Dec</span>
+            <span class="head block text-3xl leading-none text-green">18</span>
+            <span class="body mt-1 block text-xs text-ink-faint">Fri</span>
+          </div>
+          <div>
+            <p class="eyebrow mb-1 text-gold-ink">Next up &nbsp;·&nbsp; Music</p>
+            <h4 class="head text-xl text-ink">Birthday Night w/ The Hooligans</h4>
+            <p class="body mt-1 text-sm text-ink-soft">8:00 PM – 10:00 PM &nbsp;·&nbsp; Tara Hall</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .sample .head {
+    font-family: var(--head);
+    font-weight: var(--head-weight);
+    letter-spacing: -0.02em;
+  }
+  .sample .body,
+  .sample .body * {
+    font-family: var(--body);
+    font-size: var(--body-size);
+  }
+  /* The small-caps labels follow the heading face, as they do on the site. */
+  .sample .eyebrow {
+    font-family: var(--head);
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-pairings]');
+  if (root) {
+    const noteEl = root.querySelector<HTMLElement>('[data-note]')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-pair]')];
+
+    const apply = (btn: HTMLButtonElement) => {
+      const d = btn.dataset;
+      root.style.setProperty('--head', d.head!);
+      root.style.setProperty('--body', d.body!);
+      root.style.setProperty('--head-weight', d.weight!);
+      root.style.setProperty('--body-size', d.size!);
+      noteEl.textContent = d.note!;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+    };
+
+    for (const b of buttons) b.addEventListener('click', () => apply(b));
+    apply(buttons[0]);
+  }
+</script>
