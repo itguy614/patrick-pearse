@@ -70,5 +70,9 @@ const conventions = [
 export const traditionGroups = [
   { title: 'Through the month', items: regular },
   { title: 'Through the year', items: year },
-  { title: 'Conventions', items: conventions },
 ];
+
+// National and state business rather than the division's own calendar. The
+// handbook files these under Division Information; the website keeps them at
+// the foot of the division year.
+export { conventions };

@@ -17,7 +17,7 @@ import { site } from '../data/site';
 import { purposes } from '../data/purposes';
 import { officers } from '../data/officers';
 import { committees, charities } from '../data/committees';
-import { traditionGroups } from '../data/traditions';
+import { traditionGroups, conventions } from '../data/traditions';
 import { duesSchedule } from '../data/dues';
 import { pastPresidents, barryAward, hibernianOfTheYear } from '../data/awards';
 import { songs } from '../data/songs';
@@ -135,6 +135,21 @@ const awardTables = [
       <p class="note">
         Dues may be paid online at patrickpearse.com/pay-dues, which adds a $2.00 processing fee.
       </p>
+
+      <h3>Conventions</h3>
+      <dl class="rows">
+        {
+          conventions.map((c) => (
+            <div>
+              <dt>{c.name}</dt>
+              <dd>
+                {c.when}
+                <span class="muted"> &middot; {c.detail}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </section>
 
     <!-- Officers -->

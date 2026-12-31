@@ -3,7 +3,7 @@ import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
-import { traditionGroups as groups } from '../data/traditions';
+import { traditionGroups as groups, conventions } from '../data/traditions';
 ---
 
 <BaseLayout
@@ -39,6 +39,23 @@ import { traditionGroups as groups } from '../data/traditions';
         ))
       }
     </div>
+
+    <section class="mt-16">
+      <h2 class="eyebrow border-b border-rule pb-3 text-oxblood">Conventions</h2>
+      <dl class="mt-2">
+        {
+          conventions.map((c) => (
+            <div class="grid gap-x-8 gap-y-1 border-b border-rule py-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
+              <dt class="eyebrow pt-1 text-ink-faint">{c.when}</dt>
+              <dd>
+                <span class="block font-display text-xl font-semibold text-green">{c.name}</span>
+                <span class="mt-1 block text-ink-soft">{c.detail}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
 
     <p class="mt-14 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
       Dates for this year are posted on the <a
