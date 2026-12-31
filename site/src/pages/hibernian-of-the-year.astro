@@ -2,59 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
-
-// 1979-2020 from the division's New Member Book; spellings follow that record.
-// 2021 onward supplied by the division. 1990 and 1995 each record two recipients.
-const recipients = [
-  { year: '1979', name: 'James Comer' },
-  { year: '1980', name: 'Richard Bolton' },
-  { year: '1981', name: 'Michael Dundon' },
-  { year: '1982', name: 'Ronald Eaton' },
-  { year: '1983', name: 'Jack Brands' },
-  { year: '1984', name: 'James Clark' },
-  { year: '1985', name: 'Michael Dundon' },
-  { year: '1986', name: 'William Leddy' },
-  { year: '1987', name: 'Chuck Wrenn' },
-  { year: '1988', name: 'Mark Dempsey' },
-  { year: '1989', name: 'Jerry Preest' },
-  { year: '1990', name: 'Jamie Gaffney & Tom Davis' },
-  { year: '1991', name: 'Keith Dunnigan' },
-  { year: '1992', name: 'James R. Fath' },
-  { year: '1993', name: 'Jeff French' },
-  { year: '1994', name: 'Glenn Hagan' },
-  { year: '1995', name: 'Harold Hughes & Michael McGinn' },
-  { year: '1996', name: 'J. Michael Finn' },
-  { year: '1997', name: 'David Murphy' },
-  { year: '1998', name: 'James Hacker' },
-  { year: '1999', name: 'John Crossin' },
-  { year: '2000', name: 'Patrick Visel' },
-  { year: '2001', name: 'Patrick Fahy' },
-  { year: '2002', name: 'Francis B. Doyle' },
-  { year: '2003', name: 'Michael T. Coleman' },
-  { year: '2004', name: 'Ron Hagan' },
-  { year: '2005', name: 'J. D. Richardson' },
-  { year: '2006', name: 'David Hopper' },
-  { year: '2007', name: 'Robert Lane' },
-  { year: '2008', name: 'James R. Fath' },
-  { year: '2009', name: 'Ed Norris' },
-  { year: '2010', name: 'Gregg Eiden' },
-  { year: '2011', name: 'Pat Fagan' },
-  { year: '2012', name: 'William Smith' },
-  { year: '2013', name: 'Joseph Forkin' },
-  { year: '2014', name: 'James Wade' },
-  { year: '2015', name: 'Chris Konik' },
-  { year: '2016', name: 'Dan Fitzgerald' },
-  { year: '2017', name: 'Scott Partika' },
-  { year: '2018', name: 'Roger Minner' },
-  { year: '2019', name: 'Ken Stebleton' },
-  { year: '2020', name: 'Bruce McPherson' },
-  { year: '2021', name: 'Bryan Horn' },
-  { year: '2022', name: 'Mike Cosgrove' },
-  { year: '2023', name: 'Scott Robinson' },
-  { year: '2024', name: 'Kevin Joyce' },
-  { year: '2025', name: 'John Homan' },
-  { year: '2026', name: 'Tom Flynn' },
-];
+import { hibernianOfTheYear as recipients } from '../data/awards';
 ---
 
 <BaseLayout

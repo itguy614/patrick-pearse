@@ -41,6 +41,18 @@ jobs:
 
       - run: npm ci
 
+      - name: Confirm a browser for the handbook PDF
+        run: |
+          for c in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$c" >/dev/null; then
+              echo "CHROME=$(command -v $c)" >> "$GITHUB_ENV"
+              "$c" --version
+              exit 0
+            fi
+          done
+          echo "::error::No Chrome found; scripts/build-handbook.mjs cannot run."
+          exit 1
+
       - run: npx astro check --minimumSeverity error
 
       - name: Build
@@ -49,6 +61,12 @@ jobs:
           # Without this the build still succeeds and the calendar is empty.
           CALENDAR_ICS_URL: ${{ secrets.CALENDAR_ICS_URL }}
         run: npm run build:pages
+
+      - name: Fail if the handbook did not generate
+        run: |
+          test -s dist/member-handbook.pdf || {
+            echo "::error::dist/member-handbook.pdf is missing or empty."; exit 1; }
+          echo "handbook $(du -h dist/member-handbook.pdf | cut -f1)"
 
       - name: Fail if the calendar came back empty
         run: |

@@ -4,40 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import Figure from '../components/Figure.astro';
 import pastPresidents from '../assets/past-presidents.jpg';
 import { site } from '../data/site';
-
-// 1979-2020 transcribed from the division's New Member Book; spellings follow that record.
-const presidents = [
-  { years: '1979', name: "Terrence O'Shaugnessy" },
-  { years: '1980', name: 'Timothy Keefe' },
-  { years: '1981', name: "Joseph O'Neil" },
-  { years: '1982', name: "John C. O'Connor" },
-  { years: '1983', name: 'Kevin J. Talty' },
-  { years: '1984', name: "Michael D'Arcy" },
-  { years: '1985', name: 'Richard Bolton' },
-  { years: '1986', name: 'James Garvey' },
-  { years: '1987', name: 'Tom Hamilton' },
-  { years: '1988 & 1993', name: 'William Leddy' },
-  { years: '1989–1990', name: 'Gerry Curran' },
-  { years: '1990–1992', name: 'Jerry Preest' },
-  { years: '1994–1995', name: 'James R. Fath' },
-  { years: '1996–1997', name: "Thomas O'Mahoney" },
-  { years: '1998–1999', name: 'Harold Hughes' },
-  { years: '2000', name: 'James Hacker' },
-  { years: '2001–2002', name: 'Ronald Hagen' },
-  { years: '2003–2004', name: 'Patrick Fahy' },
-  { years: '2005–2006', name: 'Glenn Hagan' },
-  { years: '2007–2008', name: 'Jim Wade' },
-  { years: '2009–2010', name: 'John Coy' },
-  { years: '2011', name: 'Michael Coleman' },
-  { years: '2012–2013', name: 'Patrick Visel' },
-  { years: '2014–2015', name: 'Greg Brown' },
-  { years: '2016–2017', name: 'Ed Norris' },
-  { years: '2018', name: 'Chris Konik' },
-  { years: '2019–2020', name: 'Scott Partika' },
-  { years: '2021–2022', name: 'Ken Stebleton' },
-  { years: '2023–2024', name: 'Bruce McPherson' },
-  { years: '2025–2026', name: 'Jerry Tracey' },
-];
+import { pastPresidents as presidents } from '../data/awards';
 ---
 
 <BaseLayout

@@ -7,10 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/build-handbook.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "build:pages": "DEPLOY_TARGET=pages astro build"
+    "build:pages": "DEPLOY_TARGET=pages astro build && DEPLOY_TARGET=pages node scripts/build-handbook.mjs",
+    "handbook": "node scripts/build-handbook.mjs"
   },
   "dependencies": {
     "@astrojs/netlify": "^8.2.14",

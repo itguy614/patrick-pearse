@@ -1,0 +1,457 @@
+---
+// The source for the generated member handbook PDF.
+//
+// Everything here is read from src/data, which the website renders too, so the
+// handbook cannot drift from the site the way the 2021 book did. It is rendered
+// to PDF after the build by scripts/build-handbook.mjs and is noindexed, since
+// the PDF is the artefact people are meant to have.
+import '@fontsource/libre-caslon-text/400.css';
+import '@fontsource/libre-caslon-text/400-italic.css';
+import '@fontsource/libre-caslon-text/600.css';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/600.css';
+import '@fontsource/spectral/400-italic.css';
+import '../styles/global.css';
+
+import { site } from '../data/site';
+import { purposes } from '../data/purposes';
+import { officers } from '../data/officers';
+import { committees, charities } from '../data/committees';
+import { traditionGroups } from '../data/traditions';
+import { duesSchedule } from '../data/dues';
+import { pastPresidents, barryAward, hibernianOfTheYear } from '../data/awards';
+import { songs } from '../data/songs';
+
+const generated = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York',
+  month: 'long',
+  year: 'numeric',
+}).format(new Date());
+
+const meetings = [
+  { name: 'Business meeting', when: 'First Thursday of each month, 7:00 PM', who: 'Members only' },
+  { name: 'General meeting', when: 'Second Thursday of each month, 7:00 PM', who: 'Members only' },
+  { name: 'Holy Rosary', when: 'In the library before each general meeting, 6:30 PM', who: null },
+];
+
+const awardTables = [
+  { title: 'Past Presidents', rows: pastPresidents.map((p) => [p.years, p.name]) },
+  { title: 'Commodore Barry Award', rows: barryAward.map((r) => [r.year, r.name]) },
+  { title: 'Hibernian of the Year', rows: hibernianOfTheYear.map((r) => [r.year, r.name]) },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Member Handbook — {site.division}</title>
+  </head>
+  <body class="handbook">
+    <!-- Cover -->
+    <section class="sheet cover">
+      <img class="crest" src="/img/aoh-crest.svg" alt="" />
+      <p class="kicker">Ancient Order of Hibernians</p>
+      <h1>{site.division}</h1>
+      <p class="sub">{site.region} &middot; Established 1876</p>
+      <div class="rule"></div>
+      <p class="hall">{site.hall}</p>
+      <p class="addr">
+        {site.address}<br />
+        {site.phone}<br />
+        {site.email}<br />
+        patrickpearse.com
+      </p>
+      <p class="motto">{site.motto}</p>
+      <p class="stamp">Member Handbook &middot; {generated}</p>
+    </section>
+
+    <!-- Preamble -->
+    <section class="sheet">
+      <h2>The Preamble to the AOH National Constitution</h2>
+      <p class="lede">
+        It is hereby declared that the purpose of this Organization, The Ancient Order of
+        Hibernians in America, Inc. is&hellip;
+      </p>
+      <ol class="purposes">
+        {purposes.map((p) => <li>{p}</li>)}
+      </ol>
+      <h3>Membership</h3>
+      <p>
+        Membership is confined exclusively to males residing in the United States who can prove
+        their Irish ancestry or who have been legally adopted by those of Irish Ancestry, or be a
+        member of the Roman Catholic clergy, or be enrolled as a Seminarian regardless of ancestry
+        if they meet all other requirements and be a practicing Roman Catholic.
+      </p>
+    </section>
+
+    <!-- Division information -->
+    <section class="sheet">
+      <h2>Division Information</h2>
+
+      <h3>Meeting schedule</h3>
+      <dl class="rows">
+        {
+          meetings.map((m) => (
+            <div>
+              <dt>{m.name}</dt>
+              <dd>
+                {m.when}
+                {m.who && <span class="muted"> &middot; {m.who}</span>}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h3>Dues schedule</h3>
+      <p class="note">Dues are paid in February of each year.</p>
+      <dl class="rows">
+        {
+          duesSchedule.map((d) => (
+            <div>
+              <dt>{d.member}</dt>
+              <dd>{d.rate}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="note">
+        Dues may be paid online at patrickpearse.com/pay-dues, which adds a $2.00 processing fee.
+      </p>
+    </section>
+
+    <!-- Officers -->
+    <section class="sheet">
+      <h2>Division Officers</h2>
+      <dl class="rows">
+        {
+          officers.map((o) => (
+            <div>
+              <dt>{o.office}</dt>
+              <dd>{o.name}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="note">Contact the officers at {site.email}.</p>
+    </section>
+
+    <!-- Committees -->
+    <section class="sheet">
+      <h2>Committees</h2>
+      <dl class="rows wide">
+        {
+          committees.map((c) => (
+            <div>
+              <dt>{c.name}</dt>
+              <dd>
+                {c.remit}
+                <span class="muted"> {c.here}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h3>Charitable activities</h3>
+      <dl class="rows">
+        {
+          charities.map((c) => (
+            <div>
+              <dt>{c.name}</dt>
+              <dd>{c.note}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- The division year -->
+    <section class="sheet">
+      <h2>The Division Year</h2>
+      {
+        traditionGroups.map((g) => (
+          <div class="group">
+            <h3>{g.title}</h3>
+            <dl class="rows">
+              {g.items.map((i) => (
+                <div>
+                  <dt>{i.name}</dt>
+                  <dd>
+                    {i.when}
+                    <span class="muted"> &middot; {i.detail}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))
+      }
+    </section>
+
+    <!-- Awards -->
+    {
+      awardTables.map((t) => (
+        <section class="sheet">
+          <h2>{t.title}</h2>
+          <ol class="roll">
+            {t.rows.map(([when, who]) => (
+              <li>
+                <span class="when">{when}</span>
+                <span class="who">{who}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+
+    <!-- Songs -->
+    {
+      songs.map((song) => (
+        <section class="sheet">
+          <h2>{song.title}</h2>
+          <p class="attrib">{song.attribution}</p>
+          <div class="verses">
+            {song.verses.map((v) => (
+              <p class:list={['verse', v.chorus && 'chorus']}>
+                {v.label && <span class="label">{v.label}</span>}
+                {v.lines.map((line, i) => (
+                  <>
+                    {i > 0 && <br />}
+                    {line}
+                  </>
+                ))}
+              </p>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="sheet closing">
+      <div class="rule"></div>
+      <p class="motto">{site.motto}</p>
+      <p class="gaelic">Dia &rsquo;s Muire dhuit</p>
+      <p class="stamp">
+        Generated from patrickpearse.com &middot; {generated}<br />
+        The website is the current record; this book is a printing of it.
+      </p>
+    </section>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: 5.5in 8.5in;
+    margin: 0.6in 0.55in;
+  }
+
+  .handbook {
+    font-family: var(--font-body);
+    font-size: 9.5pt;
+    line-height: 1.5;
+    color: #16211b;
+    background: #fff;
+  }
+
+  .handbook .sheet {
+    break-after: page;
+    page-break-after: always;
+  }
+  .handbook .sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .handbook h1,
+  .handbook h2,
+  .handbook h3 {
+    font-family: var(--font-display);
+    color: #0e3b2c;
+    letter-spacing: -0.01em;
+  }
+  .handbook h2 {
+    font-size: 17pt;
+    margin: 0 0 0.5em;
+    padding-bottom: 0.25em;
+    border-bottom: 2px solid #0e3b2c;
+  }
+  .handbook h3 {
+    font-size: 11pt;
+    margin: 1.1em 0 0.35em;
+  }
+  .handbook p {
+    margin: 0 0 0.7em;
+  }
+  .handbook .lede {
+    font-family: var(--font-display);
+    font-size: 11pt;
+    color: #0e3b2c;
+  }
+  .handbook .note,
+  .handbook .muted {
+    color: #5f6b62;
+  }
+  .handbook .note {
+    font-size: 8.5pt;
+  }
+
+  /* Cover */
+  .handbook .cover {
+    text-align: center;
+    padding-top: 0.5in;
+  }
+  .handbook .crest {
+    width: 1.5in;
+    margin: 0 auto 0.3in;
+  }
+  .handbook .kicker,
+  .handbook .stamp,
+  .handbook .motto,
+  .handbook .attrib {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 7.5pt;
+    color: #876222;
+  }
+  .handbook .cover h1 {
+    font-size: 22pt;
+    margin: 0.25em 0 0.1em;
+    line-height: 1.15;
+  }
+  .handbook .sub {
+    color: #5f6b62;
+  }
+  .handbook .rule {
+    width: 2in;
+    height: 2px;
+    background: #b4883c;
+    margin: 0.35in auto;
+  }
+  .handbook .hall {
+    font-family: var(--font-display);
+    font-size: 13pt;
+    color: #0e3b2c;
+    margin-bottom: 0.15em;
+  }
+  .handbook .addr {
+    color: #4b574f;
+  }
+  .handbook .cover .motto {
+    margin-top: 0.5in;
+    color: #7b2d26;
+  }
+  .handbook .stamp {
+    margin-top: 0.3in;
+    color: #5f6b62;
+    letter-spacing: 0.1em;
+  }
+
+  /* Label / value rows */
+  .handbook .rows div {
+    display: grid;
+    grid-template-columns: 1.3in 1fr;
+    gap: 0 0.18in;
+    padding: 0.038in 0;
+    border-bottom: 0.5pt solid #cfc5ad;
+    break-inside: avoid;
+  }
+  .handbook .rows.wide div {
+    grid-template-columns: 1.15in 1fr;
+  }
+  /* Keep a heading with the rows it introduces. */
+  .handbook h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .handbook .rows dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: #0e3b2c;
+  }
+  .handbook .rows dd {
+    margin: 0;
+  }
+  .handbook .rows.wide dd {
+    font-size: 9pt;
+    line-height: 1.42;
+  }
+
+  /* Let a group split rather than jump wholesale to the next page; the
+     heading rule above keeps a title with at least its first rows. */
+  .handbook .group h3 {
+    margin-top: 0.85em;
+  }
+
+  .handbook .purposes {
+    margin: 0.5em 0 0;
+    padding-left: 1.1em;
+  }
+  .handbook .purposes li {
+    margin-bottom: 0.45em;
+    break-inside: avoid;
+  }
+
+  /* Award rolls run in two columns to keep each to a page. */
+  .handbook .roll {
+    column-count: 2;
+    column-gap: 0.3in;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .handbook .roll li {
+    display: grid;
+    grid-template-columns: 0.75in 1fr;
+    gap: 0 0.1in;
+    padding: 0.019in 0;
+    border-bottom: 0.5pt solid #cfc5ad;
+    break-inside: avoid;
+  }
+  .handbook .roll .when {
+    font-family: var(--font-display);
+    font-size: 7.5pt;
+    color: #5f6b62;
+  }
+  .handbook .roll .who {
+    font-weight: 600;
+  }
+
+  /* Songs */
+  .handbook .verses {
+    columns: 2;
+    column-gap: 0.3in;
+  }
+  .handbook .verse {
+    break-inside: avoid;
+    margin-bottom: 0.9em;
+  }
+  .handbook .verse.chorus {
+    font-weight: 600;
+    border-left: 2px solid #b4883c;
+    padding-left: 0.12in;
+  }
+  .handbook .verse .label {
+    display: block;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 7pt;
+    color: #876222;
+  }
+
+  .handbook .closing {
+    text-align: center;
+    padding-top: 2in;
+  }
+  .handbook .gaelic {
+    font-family: var(--font-display);
+    font-size: 12pt;
+    color: #0e3b2c;
+  }
+</style>

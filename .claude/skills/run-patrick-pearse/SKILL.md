@@ -113,6 +113,12 @@ Two deploy targets, switched by `DEPLOY_TARGET=pages`:
 
 `astro check` needs `@astrojs/check` and `typescript`, already in devDependencies.
 
+Both build commands end by rendering `/handbook` to `dist/member-handbook.pdf`
+via `scripts/build-handbook.mjs` and then deleting the HTML route, so the PDF
+is the only copy that ships. It needs a Chrome on PATH — set `CHROME=` if it
+is somewhere unusual. `npm run handbook` re-runs just that step against an
+existing `dist/`.
+
 ## Run (human path)
 
 ```bash
@@ -165,6 +171,11 @@ it with `cd site && npx astro dev stop`.
   working fine locally. Use `url()` from `src/lib/url.ts` for every internal
   path, including `src="/img/..."`. Client-side scripts cannot call it; build
   the path from `import.meta.env.BASE_URL` instead, as EventsCalendar does.
+- **Page data lives in `src/data`, not in the pages.** Officers, awards,
+  committees, dues, traditions, songs and the Order's purposes are imported by
+  both the website and the generated handbook. Editing a list inside a page
+  would put the handbook and the site out of step, which is the exact failure
+  the generated handbook exists to prevent.
 - **Avoid Tailwind `space-y-*` here.** It produced no margin at all in this
   project; song verses ran together as one block. Use `flex flex-col gap-*`.
 
