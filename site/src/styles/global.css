@@ -21,9 +21,9 @@
   --color-oxblood: #7b2d26;
   --color-rule: #cfc5ad;
 
-  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-display: 'Libre Caslon Text', Georgia, serif;
   --font-body: 'Spectral', Georgia, serif;
-  --font-label: 'Fraunces Variable', Georgia, serif;
+  --font-label: 'Libre Caslon Text', Georgia, serif;
 
   --text-display: clamp(2.75rem, 7vw, 5.5rem);
   --text-display--line-height: 0.95;
@@ -61,7 +61,6 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-variation-settings: 'SOFT' 0, 'WONK' 0;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
@@ -83,7 +82,6 @@
 
 @utility eyebrow {
   font-family: var(--font-label);
-  font-variation-settings: 'SOFT' 0, 'WONK' 0;
   font-weight: 600;
   font-size: 0.7rem;
   letter-spacing: 0.22em;
