@@ -10,6 +10,10 @@ const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
 const path = trim(Astro.url.pathname);
 const root = trim(url('/'));
 
+// The dropdown panel width. The hover indicator matches it, so the trigger
+// reads as the tab of the panel below rather than as a word with a line under it.
+const MENU_W = 'w-60';
+
 const isActive = (href: string) => {
   const target = trim(url(href));
   if (target === root) return path === root;
@@ -84,10 +88,10 @@ const isActive = (href: string) => {
               <a
                 href={url(item.href)}
                 class:list={[
-                  'eyebrow flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3 tracking-[0.12em] transition-colors xl:px-4',
+                  'eyebrow flex items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent px-3 tracking-[0.12em] transition-colors xl:px-4',
                   item.children.some((c) => isActive(c.href))
-                    ? 'border-oxblood text-green'
-                    : 'border-transparent text-ink-soft group-hover:border-gold group-hover:text-green',
+                    ? 'text-green'
+                    : 'text-ink-soft group-hover:text-green',
                 ]}
               >
                 {item.label}
@@ -95,7 +99,18 @@ const isActive = (href: string) => {
                   <path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.5" />
                 </svg>
               </a>
-              <div class="invisible absolute left-0 top-full w-60 translate-y-1 border border-rule bg-paper-raised opacity-0 shadow-[0_18px_40px_-20px_rgba(6,26,19,0.5)] transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+              {/* Sits on the seam between trigger and panel, spanning the panel. */}
+              <span
+                aria-hidden="true"
+                class:list={[
+                  'pointer-events-none absolute bottom-0 left-0 h-0.5 transition-colors',
+                  MENU_W,
+                  item.children.some((c) => isActive(c.href))
+                    ? 'bg-oxblood'
+                    : 'bg-transparent group-hover:bg-gold group-focus-within:bg-gold',
+                ]}
+              />
+              <div class:list={[MENU_W, "invisible absolute left-0 top-full translate-y-1 border border-rule bg-paper-raised opacity-0 shadow-[0_18px_40px_-20px_rgba(6,26,19,0.5)] transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"]}>
                 {item.children.map((child) => (
                   <a
                     href={url(child.href)}
