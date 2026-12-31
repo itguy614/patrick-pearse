@@ -6,8 +6,9 @@ import Figure from '../components/Figure.astro';
 import awardWinners from '../assets/barry-award-winners.jpg';
 import { site } from '../data/site';
 
-// Transcribed from the division's New Member Book; spellings follow that record.
-// 1999 is not listed in the book, and 2003 records two recipients.
+// 1990-2020 from the division's New Member Book; spellings follow that record.
+// 2021 onward supplied by the division. 1999 is not listed in the book; 2003,
+// 2023 and 2024 each record two recipients.
 const recipients = [
   { year: '1990', name: 'William A. Leddy' },
   { year: '1991', name: 'Rev. Fr. Robert G. Harwick' },
@@ -39,6 +40,12 @@ const recipients = [
   { year: '2018', name: 'Chris R. Fulcher' },
   { year: '2019', name: 'Ed Norris' },
   { year: '2020', name: 'Kathy Sullivan' },
+  { year: '2021', name: 'George Penree' },
+  { year: '2022', name: 'Scott Partika' },
+  { year: '2023', name: 'Kurt Wolf & John Homan' },
+  { year: '2024', name: 'Bryan Horn & Mike Cosgrove' },
+  { year: '2025', name: 'Bruce McPherson' },
+  { year: '2026', name: 'Ken Stebleton' },
 ];
 ---
 
@@ -75,7 +82,7 @@ const recipients = [
     <p class="mt-12 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
       Read about <a href={url('/commodore-barry')} class="text-oxblood underline underline-offset-4"
         >Commodore John Barry</a
-      >, for whom the award is named. Compiled from the division&rsquo;s New Member Book &mdash; if
+      >, for whom the award is named. Compiled from the division&rsquo;s New Member Book to 2020, and from the division since &mdash; if
       you can fill a gap or correct a name, please write to <a
         href={`mailto:${site.email}`}
         class="text-oxblood underline underline-offset-4">{site.email}</a

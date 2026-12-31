@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
 
-// Transcribed from the division's New Member Book; spellings follow that record.
-// 1990 and 1995 each record two recipients.
+// 1979-2020 from the division's New Member Book; spellings follow that record.
+// 2021 onward supplied by the division. 1990 and 1995 each record two recipients.
 const recipients = [
   { year: '1979', name: 'James Comer' },
   { year: '1980', name: 'Richard Bolton' },
@@ -48,6 +48,12 @@ const recipients = [
   { year: '2018', name: 'Roger Minner' },
   { year: '2019', name: 'Ken Stebleton' },
   { year: '2020', name: 'Bruce McPherson' },
+  { year: '2021', name: 'Bryan Horn' },
+  { year: '2022', name: 'Mike Cosgrove' },
+  { year: '2023', name: 'Scott Robinson' },
+  { year: '2024', name: 'Kevin Joyce' },
+  { year: '2025', name: 'John Homan' },
+  { year: '2026', name: 'Tom Flynn' },
 ];
 ---
 
@@ -74,7 +80,7 @@ const recipients = [
     </ol>
 
     <p class="mt-12 max-w-2xl border-l-2 border-gold pl-5 text-ink-soft">
-      Compiled from the division&rsquo;s New Member Book. If you can fill a gap or correct a name,
+      Compiled from the division&rsquo;s New Member Book to 2020, and from the division since. If you can fill a gap or correct a name,
       please write to <a
         href={`mailto:${site.email}`}
         class="text-oxblood underline underline-offset-4">{site.email}</a
