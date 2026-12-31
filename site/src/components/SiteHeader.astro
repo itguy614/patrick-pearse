@@ -59,14 +59,16 @@ const isActive = (href: string) => {
   data-site-header
   class="sticky top-0 z-50 border-b border-rule/70 bg-nav transition-shadow duration-300 data-[scrolled]:shadow-[0_12px_28px_-16px_rgba(6,26,19,0.45)]"
 >
-  <div class="mx-auto flex max-w-6xl items-stretch gap-6 px-5 sm:px-8">
-    <a href={url('/')} class="flex items-center gap-5 py-4">
+  <div class="mx-auto flex max-w-6xl items-stretch gap-4 px-5 sm:px-8 xl:gap-6">
+    {/* shrink-0: a flex item shrinks by default, which squashed the lockup
+        horizontally once the nav grew long enough to crowd the row. */}
+    <a href={url('/')} class="flex shrink-0 items-center gap-5 py-4">
       <img
         src={url('/img/aoh-lockup-nav.svg')}
         alt="Ancient Order of Hibernians — Irish, Catholic, American"
-        width="2401.13"
+        width="2401"
         height="615"
-        class="h-12 w-auto sm:h-14 lg:h-16"
+        class="h-12 w-auto max-w-none sm:h-14 lg:h-12 xl:h-16"
       />
     </a>
 
@@ -82,7 +84,7 @@ const isActive = (href: string) => {
               <a
                 href={url(item.href)}
                 class:list={[
-                  'eyebrow flex items-center gap-1.5 whitespace-nowrap border-b-2 px-4 transition-colors',
+                  'eyebrow flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3 tracking-[0.12em] transition-colors xl:px-4',
                   item.children.some((c) => isActive(c.href))
                     ? 'border-oxblood text-green'
                     : 'border-transparent text-ink-soft group-hover:border-gold group-hover:text-green',
@@ -111,7 +113,7 @@ const isActive = (href: string) => {
             <a
               href={url(item.href)}
               class:list={[
-                'eyebrow flex items-center whitespace-nowrap border-b-2 px-4 transition-colors',
+                'eyebrow flex items-center whitespace-nowrap border-b-2 px-3 tracking-[0.12em] transition-colors xl:px-4',
                 isActive(item.href)
                   ? 'border-oxblood text-green'
                   : 'border-transparent text-ink-soft hover:border-gold hover:text-green',
@@ -124,7 +126,7 @@ const isActive = (href: string) => {
       }
       <a
         href={url(site.joinUrl)}
-        class="eyebrow my-auto ml-5 flex items-center bg-green px-6 py-3.5 text-paper transition-colors hover:bg-oxblood"
+        class="eyebrow my-auto ml-3 flex items-center bg-green px-5 py-3.5 tracking-[0.12em] text-paper transition-colors hover:bg-oxblood xl:ml-5 xl:px-6"
       >
         Join
       </a>
