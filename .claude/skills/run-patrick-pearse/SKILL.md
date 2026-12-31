@@ -119,6 +119,11 @@ is the only copy that ships. It needs a Chrome on PATH — set `CHROME=` if it
 is somewhere unusual. `npm run handbook` re-runs just that step against an
 existing `dist/`.
 
+The same PDF is also written to `site/public/`, because `astro dev` serves
+from `public/` and never looks at `dist/` — without that copy the handbook
+link 404s in development. It is gitignored, so on a fresh clone the link
+stays broken until the first build.
+
 ## Run (human path)
 
 ```bash

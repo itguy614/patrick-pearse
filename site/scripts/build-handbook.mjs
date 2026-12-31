@@ -18,6 +18,9 @@ import path from 'node:path';
 const SITE = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(SITE, 'dist');
 const OUT = path.join(DIST, 'member-handbook.pdf');
+// Also dropped into public/ so `astro dev` can serve it: the dev server never
+// looks at dist/, so without this the handbook link 404s in development.
+const DEV_COPY = path.join(SITE, 'public', 'member-handbook.pdf');
 const BASE = (process.env.DEPLOY_TARGET === 'pages' ? '/patrick-pearse' : '').replace(/\/$/, '');
 
 const CHROME =
@@ -191,10 +194,13 @@ try {
     footerTemplate: folio,
   });
 
+  const pdf = Buffer.from(data, 'base64');
   mkdirSync(path.dirname(OUT), { recursive: true });
-  writeFileSync(OUT, Buffer.from(data, 'base64'));
+  writeFileSync(OUT, pdf);
+  mkdirSync(path.dirname(DEV_COPY), { recursive: true });
+  writeFileSync(DEV_COPY, pdf);
   const kb = Math.round(statSync(OUT).size / 1024);
-  console.log(`[handbook] wrote dist/member-handbook.pdf (${kb} KB)`);
+  console.log(`[handbook] wrote dist/ and public/member-handbook.pdf (${kb} KB)`);
 } finally {
   chrome.close();
   server.close();
