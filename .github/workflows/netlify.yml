@@ -1,0 +1,76 @@
+name: Deploy production to Netlify
+
+# Production, from `master`. Staging is `develop` on GitHub Pages.
+#
+# The build runs here rather than on Netlify, because the handbook step needs
+# Chrome and Netlify's build image has none. Netlify is the host; Actions is
+# the builder. That also keeps one build path for both targets, which is how
+# the images and the handbook stay consistent between them.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Never let two production deploys overlap.
+concurrency:
+  group: netlify-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - run: npm ci
+
+      - name: Confirm a browser for the handbook PDF
+        run: |
+          for c in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$c" >/dev/null; then
+              echo "CHROME=$(command -v $c)" >> "$GITHUB_ENV"
+              "$c" --version
+              exit 0
+            fi
+          done
+          echo "::error::No Chrome found; scripts/build-handbook.mjs cannot run."
+          exit 1
+
+      - run: npx astro check --minimumSeverity error
+
+      - name: Build
+        env:
+          # Needed at build time to satisfy astro:env. The deployed function
+          # reads it again at request time from Netlify's own environment.
+          CALENDAR_ICS_URL: ${{ secrets.CALENDAR_ICS_URL }}
+        run: npm run build
+
+      - name: Check the build produced what it should
+        run: |
+          test -s dist/member-handbook.pdf || {
+            echo "::error::member-handbook.pdf is missing or empty."; exit 1; }
+          test -f .netlify/v1/config.json || {
+            echo "::error::No Netlify function output — did the adapter run?"; exit 1; }
+          echo "handbook $(du -h dist/member-handbook.pdf | cut -f1)"
+          echo "pages $(find dist -name index.html | wc -l)"
+
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          npx netlify-cli@latest deploy \
+            --prod \
+            --no-build \
+            --dir dist \
+            --message "${GITHUB_SHA::7} — ${GITHUB_REF_NAME}"
