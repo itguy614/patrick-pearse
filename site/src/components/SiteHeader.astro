@@ -10,9 +10,9 @@ const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
 const path = trim(Astro.url.pathname);
 const root = trim(url('/'));
 
-// The dropdown panel width. The hover indicator matches it, so the trigger
-// reads as the tab of the panel below rather than as a word with a line under it.
-const MENU_W = 'w-60';
+// The dropdown panel width, set as a custom property so the panel and the
+// indicator's expanded state read from one value.
+const MENU_W = '15rem';
 
 const isActive = (href: string) => {
   const target = trim(url(href));
@@ -80,7 +80,7 @@ const isActive = (href: string) => {
       {
         nav.map((item) =>
           item.children ? (
-            <div class="group relative flex items-stretch">
+            <div class="group relative flex items-stretch" style={`--menu-w: ${MENU_W}`}>
               {/* A real link, not a button: clicking it goes somewhere instead of
                   doing nothing on a trackpad, and there is no aria-expanded to
                   go stale — the panel opens on hover and on focus, and focusing
@@ -103,14 +103,16 @@ const isActive = (href: string) => {
               <span
                 aria-hidden="true"
                 class:list={[
-                  'pointer-events-none absolute bottom-0 left-0 h-0.5 transition-colors',
-                  MENU_W,
+                  // Sits under the label while merely current; grows to the
+                  // panel's width only while the panel is actually showing.
+                  'pointer-events-none absolute bottom-0 left-0 h-0.5 w-full transition-all duration-150',
+                  'group-hover:w-[var(--menu-w)] group-focus-within:w-[var(--menu-w)]',
                   item.children.some((c) => isActive(c.href))
                     ? 'bg-oxblood'
                     : 'bg-transparent group-hover:bg-gold group-focus-within:bg-gold',
                 ]}
               />
-              <div class:list={[MENU_W, "invisible absolute left-0 top-full translate-y-1 border border-rule bg-paper-raised opacity-0 shadow-[0_18px_40px_-20px_rgba(6,26,19,0.5)] transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"]}>
+              <div class:list={["w-[var(--menu-w)]", "invisible absolute left-0 top-full translate-y-1 border border-rule bg-paper-raised opacity-0 shadow-[0_18px_40px_-20px_rgba(6,26,19,0.5)] transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"]}>
                 {item.children.map((child) => (
                   <a
                     href={url(child.href)}
