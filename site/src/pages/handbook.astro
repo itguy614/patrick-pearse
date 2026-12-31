@@ -21,6 +21,9 @@ import { traditionGroups } from '../data/traditions';
 import { duesSchedule } from '../data/dues';
 import { pastPresidents, barryAward, hibernianOfTheYear } from '../data/awards';
 import { songs } from '../data/songs';
+import NationalHistory from '../content/NationalHistory.astro';
+import DivisionHistory from '../content/DivisionHistory.astro';
+import CommodoreBarry from '../content/CommodoreBarry.astro';
 
 const generated = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York',
@@ -87,6 +90,17 @@ const awardTables = [
       </p>
     </section>
 
+    <!-- Histories, shared with the website -->
+    <section class="sheet prose">
+      <h2>The Ancient Order of Hibernians</h2>
+      <NationalHistory />
+    </section>
+
+    <section class="sheet prose">
+      <h2>The Order in Columbus</h2>
+      <DivisionHistory />
+    </section>
+
     <!-- Division information -->
     <section class="sheet">
       <h2>Division Information</h2>
@@ -137,6 +151,12 @@ const awardTables = [
         }
       </dl>
       <p class="note">Contact the officers at {site.email}.</p>
+    </section>
+
+    <!-- Commodore Barry -->
+    <section class="sheet prose">
+      <h2>Commodore John Barry</h2>
+      <CommodoreBarry />
     </section>
 
     <!-- Committees -->
@@ -443,6 +463,61 @@ const awardTables = [
     letter-spacing: 0.14em;
     font-size: 7pt;
     color: #876222;
+  }
+
+  /* Shared prose partials. They carry semantic markup only; the container
+     styles it, which is why the same text can sit in a web page and a book. */
+  .handbook .prose h2 + * {
+    margin-top: 0.6em;
+  }
+  .handbook .prose p {
+    margin: 0 0 0.6em;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .handbook .prose h3 {
+    font-size: 10.5pt;
+    margin: 1em 0 0.3em;
+  }
+  .handbook .prose ul {
+    margin: 0 0 0.6em;
+    padding-left: 1em;
+  }
+  .handbook .prose li {
+    margin-bottom: 0.2em;
+    break-inside: avoid;
+  }
+  .handbook .prose blockquote {
+    margin: 0.6em 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #b4883c;
+    font-style: italic;
+    color: #4b574f;
+  }
+  .handbook .prose figure {
+    break-inside: avoid;
+    margin: 0.7em 0;
+  }
+  .handbook .prose figure img {
+    width: 100%;
+    height: auto;
+  }
+  .handbook .prose figcaption {
+    font-size: 7.5pt;
+    color: #5f6b62;
+    margin-top: 0.2em;
+  }
+  /* Floated portraits are too fussy at this measure. Keeping figures small
+     and inline stops a single picture shunting a whole page. */
+  .handbook .prose figure {
+    float: none !important;
+    width: auto !important;
+    max-width: 2.1in;
+    margin: 0.6em auto;
+  }
+  .handbook .prose figure > div {
+    padding: 2pt;
+    border-width: 0.5pt;
   }
 
   .handbook .closing {
