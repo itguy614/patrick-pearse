@@ -2,6 +2,11 @@
 import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Figure from '../components/Figure.astro';
+import barryPortrait from '../assets/barry-portrait.jpg';
+import barryPlaque from '../assets/barry-commission-plaque.jpg';
+import barryMonument from '../assets/barry-monument.jpg';
+import barryGate from '../assets/barry-gate-annapolis.jpg';
 ---
 
 <BaseLayout
@@ -15,6 +20,13 @@ import PageHeader from '../components/PageHeader.astro';
   />
 
   <div class="mx-auto max-w-2xl px-5 py-16 sm:px-8 prose-page">
+    <Figure
+      src={barryPortrait}
+      alt="Painted portrait of Commodore John Barry in naval uniform with epaulettes."
+      caption="Commodore John Barry, after the 1801 portrait by Gilbert Stuart. U.S. Naval Historical Center."
+      width={700}
+      class="float-none mb-10 mt-0 sm:float-right sm:ml-8 sm:w-44"
+    />
     <p>
       Article XXIII of the AOH National Constitution states, in part, that <strong
         >Commodore John Barry Day, September 13th is a National Holiday of the Order</strong
@@ -72,6 +84,13 @@ import PageHeader from '../components/PageHeader.astro';
       On June 14, 1794, President Washington appointed John Barry Commanding Officer of the United
       States Navy with Commission Number One.
     </p>
+    <Figure
+      src={barryPlaque}
+      alt="A plaque headed Commission Number One, United States Navy, beneath carved lettering reading John Barry."
+      caption="The Commission Number One plaque, recording Washington's appointment of Barry in 1794."
+      width={830}
+    />
+
     <p>
       On September 13, 1803, at his home on Strawberry Hill, Philadelphia, Barry died after a long
       illness. He is buried at St. Mary&rsquo;s Catholic Church in Philadelphia. By Joint
@@ -86,6 +105,23 @@ import PageHeader from '../components/PageHeader.astro';
       Boston, County Wexford, Ireland. On May 10, 2014, the Barry Gate and the Barry Monument were
       dedicated at the United States Naval Academy in Annapolis, MD.
     </p>
+    <div class="not-prose my-10 grid gap-6 sm:grid-cols-2">
+      <Figure
+        src={barryMonument}
+        alt="A stone monument topped with a bronze relief portrait, inscribed Commodore John Barry, with a wreath beside it."
+        caption="The Barry Monument, dedicated 2014."
+        width={500}
+        class="my-0"
+      />
+      <Figure
+        src={barryGate}
+        alt="An iron gate lettered BARRY beside a wall reading United States Naval Academy, Founded 1845."
+        caption="The Barry Gate, United States Naval Academy, Annapolis."
+        width={690}
+        class="my-0"
+      />
+    </div>
+
     <p>
       The division presents the <a href={url('/commodore-barry-award')}>Commodore Barry Award</a> each year
       in his name.
