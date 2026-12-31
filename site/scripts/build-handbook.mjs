@@ -175,10 +175,20 @@ try {
   }
   await sleep(600);
 
+  // Chrome draws header and footer inside the page margin, so adding a folio
+  // costs no text space and nothing reflows. The templates get no webfonts, so
+  // they ask for a serif the system will have.
+  const folio =
+    '<div style="width:100%;font-family:Georgia,\'Times New Roman\',serif;' +
+    'font-size:7.5pt;letter-spacing:0.08em;color:#5f6b62;text-align:center;">' +
+    '<span class="pageNumber"></span></div>';
+
   const { data } = await chrome.send('Page.printToPDF', {
     printBackground: true,
     preferCSSPageSize: true,
-    displayHeaderFooter: false,
+    displayHeaderFooter: true,
+    headerTemplate: '<span></span>',
+    footerTemplate: folio,
   });
 
   mkdirSync(path.dirname(OUT), { recursive: true });
