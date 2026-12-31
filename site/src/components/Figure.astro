@@ -16,7 +16,13 @@ const { src, alt, caption, credit, width = 1200, class: className } = Astro.prop
 
 <figure class:list={['my-10', className]}>
   <div class="border border-rule bg-paper-sunk p-2">
-    <Image src={src} alt={alt} width={width} densities={[1, 2]} class="w-full" />
+    <Image
+      src={src}
+      alt={alt}
+      widths={[320, 640, 1024, width]}
+      sizes={`(max-width: 640px) 100vw, ${width}px`}
+      class="w-full"
+    />
   </div>
   {
     (caption || credit) && (

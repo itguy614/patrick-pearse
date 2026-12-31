@@ -56,7 +56,10 @@ function serve() {
     let file = path.join(DIST, rel);
     if (!file.startsWith(DIST)) return res.writeHead(403).end();
     if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, 'index.html');
-    if (!existsSync(file)) return res.writeHead(404).end();
+    if (!existsSync(file)) {
+      console.warn(`[handbook] 404 ${req.url}`);
+      return res.writeHead(404).end();
+    }
     res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
     createReadStream(file).pipe(res);
   });
@@ -151,6 +154,15 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const chrome = await Chrome.launch();
 
 try {
+  // Print at the book's own width and 1x. Without this Chrome lays the page
+  // out at desktop width and picks the largest srcset candidate, embedding
+  // images at several times the resolution a 5.5in page can show.
+  await chrome.send('Emulation.setDeviceMetricsOverride', {
+    width: 528,
+    height: 816,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
   await chrome.send('Page.navigate', { url: `${origin}${BASE}/handbook` });
   // Webfonts must be in before paging, or the page breaks land in the wrong places.
   for (let i = 0; i < 60; i++) {

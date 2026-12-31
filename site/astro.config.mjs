@@ -27,7 +27,10 @@ export default defineConfig({
   // The Netlify adapter boots a Deno-based edge-functions server in dev that
   // crashes against the locally installed Deno; it is only needed to build.
   // Pages is static, so it must not be applied there at all.
-  ...(isDev || isPages ? {} : { adapter: netlify() }),
+  // imageCDN off: the adapter otherwise rewrites images to /.netlify/images,
+  // which resolves only on Netlify. The handbook is rendered from a static
+  // server at build time and would get broken images.
+  ...(isDev || isPages ? {} : { adapter: netlify({ imageCDN: false }) }),
 
   env: {
     schema: {
