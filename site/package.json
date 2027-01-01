@@ -10,7 +10,7 @@
     "build": "astro build && node scripts/build-handbook.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "build:pages": "DEPLOY_TARGET=pages astro build && DEPLOY_TARGET=pages node scripts/build-handbook.mjs",
+    "build:pages": "DEPLOY_TARGET=pages astro build && DEPLOY_TARGET=pages node --env-file-if-exists=.env scripts/snapshot-events.mjs && DEPLOY_TARGET=pages node scripts/build-handbook.mjs",
     "handbook": "node scripts/build-handbook.mjs"
   },
   "dependencies": {

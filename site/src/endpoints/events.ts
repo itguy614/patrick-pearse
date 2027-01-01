@@ -1,18 +1,18 @@
 import type { APIRoute } from 'astro';
 import { CALENDAR_ICS_URL } from 'astro:env/server';
-import { parseCalendar } from '../../lib/events';
+import { parseCalendar } from '../lib/events';
 
-// Netlify renders this per request. GitHub Pages has no server, so there it is
-// prerendered to a static file at build time and refreshed by a scheduled run.
-export const prerender = import.meta.env.IS_PAGES;
+// Injected as a route only for the Netlify build, which has a server to run it.
+// `prerender` has to be a literal: Astro decides prerendering by reading this
+// expression statically, before Vite substitutes anything, so a computed value
+// silently falls back to prerendering and the endpoint becomes a stale file.
+export const prerender = false;
 
 export const GET: APIRoute = async () => {
   const headers = { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600' };
 
-  // A missing or unreachable feed degrades to an empty calendar rather than
-  // taking down the other nineteen pages, which matters most at build time.
   if (!CALENDAR_ICS_URL) {
-    return Response.json({ events: [], fetchedAt: new Date().toISOString(), stale: true });
+    return Response.json({ error: 'Calendar feed is not configured.' }, { status: 500 });
   }
 
   try {
@@ -23,9 +23,6 @@ export const GET: APIRoute = async () => {
     const events = parseCalendar(await response.text());
     return Response.json({ events, fetchedAt: new Date().toISOString() }, { headers });
   } catch {
-    if (import.meta.env.IS_PAGES) {
-      return Response.json({ events: [], fetchedAt: new Date().toISOString(), stale: true });
-    }
     return Response.json({ error: 'Calendar feed is unavailable.' }, { status: 502 });
   }
 };

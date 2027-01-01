@@ -61,6 +61,11 @@ jobs:
             echo "::error::member-handbook.pdf is missing or empty."; exit 1; }
           test -f .netlify/v1/config.json || {
             echo "::error::No Netlify function output — did the adapter run?"; exit 1; }
+          # The whole reason production runs on Netlify is that this endpoint is
+          # live. If it is ever prerendered, a static file shadows the function
+          # and the calendar silently freezes at build time.
+          test ! -f dist/api/events.json || {
+            echo "::error::events.json was prerendered; it must run per request here."; exit 1; }
           echo "handbook $(du -h dist/member-handbook.pdf | cut -f1)"
           echo "pages $(find dist -name index.html | wc -l)"
 

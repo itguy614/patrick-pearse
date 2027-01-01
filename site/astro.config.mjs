@@ -20,9 +20,25 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
-    // Statically replaced so `export const prerender` below is a literal.
-    define: { 'import.meta.env.IS_PAGES': JSON.stringify(isPages) },
   },
+
+  // The events endpoint runs per request and so needs a server. It is injected
+  // only for Netlify; the Pages build writes the same JSON as a static file
+  // afterwards via scripts/snapshot-events.mjs.
+  integrations: isPages
+    ? []
+    : [
+        {
+          name: 'events-endpoint',
+          hooks: {
+            'astro:config:setup': ({ injectRoute }) =>
+              injectRoute({
+                pattern: '/api/events.json',
+                entrypoint: './src/endpoints/events.ts',
+              }),
+          },
+        },
+      ],
 
   // The Netlify adapter boots a Deno-based edge-functions server in dev that
   // crashes against the locally installed Deno; it is only needed to build.
